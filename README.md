@@ -139,9 +139,12 @@ its import to `apps/shell/components/brand-icons.ts`. `pnpm test` validates the 
 2. Fill in `apps/shell/content/profile.json`, `projects.json` and `experience.json` (they ship
    with `[placeholder]` values), plus `siteUrl` / `repoUrl`.
 3. **Settings → Pages → Source: GitHub Actions.**
-4. Push to `main`. The workflow installs, checks formatting, runs lint/typecheck/test, builds
-   every app (Turbo cache restored between runs), packs Laravel with PHP 8.3 + Composer,
-   assembles `dist/`, smoke-tests it and deploys with `actions/deploy-pages`.
+4. Run the workflow: **Actions → Deploy to GitHub Pages → Run workflow**. It's manual-only for
+   now (no `push` trigger); add `push: branches: [main]` under `on:` in
+   `.github/workflows/deploy.yml` to deploy on every push. The workflow installs, checks
+   formatting, runs lint/typecheck/test, builds every app (Turbo cache restored between runs),
+   packs Laravel with PHP 8.3 + Composer, assembles `dist/`, smoke-tests it and deploys with
+   `actions/deploy-pages`.
 
 ## Known limits of static hosting
 
