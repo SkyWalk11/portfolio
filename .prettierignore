@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+dist/
+out/
+.next/
+.turbo/
+.svelte-kit/
+build/
+apps/next-demo/data/
+apps/next-demo/public/metrics.json
+apps/filament-demo/laravel/
+apps/filament-demo/.build/
+apps/next-demo/public/kit/
+apps/shell/public/kit/

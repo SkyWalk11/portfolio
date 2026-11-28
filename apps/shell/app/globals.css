@@ -1,0 +1,997 @@
+/* The kit sits between Tailwind's reset and its utilities: it overrides preflight (buttons,
+   links) and utilities can still override it. Unlayered, it beat every utility class. */
+@layer theme, base, kit, components, utilities;
+@import 'tailwindcss';
+@import '@pf/ui-kit/app.css' layer(kit);
+
+/* Tailwind colors map onto the shared tokens, so dark mode is just the token swap. */
+@theme inline {
+  --color-bg: var(--pf-bg);
+  --color-surface: var(--pf-surface);
+  --color-text: var(--pf-text);
+  --color-muted: var(--pf-muted);
+  --color-border: var(--pf-border);
+  --color-primary: var(--pf-primary);
+  --color-accent: var(--pf-accent);
+  --color-accent-contrast: var(--pf-accent-contrast);
+  --font-sans: var(--pf-font-sans);
+  --font-mono: var(--pf-font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+body {
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font: 16px/1.6 var(--pf-font-sans);
+}
+:focus-visible {
+  outline: 2px solid var(--pf-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--pf-border);
+  background: color-mix(in srgb, var(--pf-bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+}
+.nav-link {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--pf-muted);
+  text-decoration: none;
+  transition:
+    color 0.15s ease-out,
+    background 0.15s ease-out;
+}
+.nav-link:hover {
+  color: var(--pf-text);
+  background: var(--pf-surface);
+}
+
+/* ---------- shared bits ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pf-primary);
+  font: 600 0.8rem var(--pf-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.section-head {
+  margin-bottom: 2.5rem;
+}
+.gradient-text {
+  background: linear-gradient(90deg, var(--pf-primary), var(--pf-violet), var(--pf-success));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
+.eyebrow .pf-dot {
+  background: var(--pf-success);
+}
+.pulse {
+  color: var(--pf-success);
+  animation: ping 1.8s ease-out infinite;
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--pf-border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 30% 30%, #000 20%, transparent 70%);
+}
+.hero-bg::before,
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 50%;
+  /* A soft gradient instead of filter: blur(90px), which repainted every frame while drifting. */
+  opacity: 0.35;
+  background: radial-gradient(circle, var(--blob, var(--pf-primary)), transparent 65%);
+  animation: drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero-bg::before {
+  top: -20rem;
+  left: -14rem;
+}
+.hero-bg::after {
+  bottom: -24rem;
+  right: -12rem;
+  --blob: var(--pf-violet);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+@keyframes drift {
+  to {
+    transform: translate(9rem, 5rem) scale(1.15);
+  }
+}
+/* Entrance: transform-only on the h1 (opacity 0 would delay LCP), fade + rise on the rest. */
+.hero-word {
+  display: inline-block;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.hero-in {
+  animation: fade-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+@keyframes rise {
+  from {
+    transform: translateY(0.4em);
+  }
+}
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.hero-btn {
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+.hero-btn .pf-icon {
+  transition: transform 0.2s ease-out;
+}
+.hero-btn:hover .pf-icon {
+  transform: translateX(3px);
+}
+
+/* hero graph view (Obsidian-style): grey notes, coloured demo notes, thin links */
+.graph {
+  position: relative;
+  width: min(460px, 88vw);
+  margin: 0 auto;
+  animation: fade-rise 0.9s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.graph::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pf-primary) 16%, transparent),
+    transparent 70%
+  );
+}
+.graph svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.graph line {
+  stroke: color-mix(in srgb, var(--pf-text) 22%, transparent);
+  stroke-width: 0.25;
+  transition:
+    stroke 0.2s,
+    opacity 0.2s;
+}
+.graph line.is-on {
+  /* the lit group's colour (set on the svg); hubs without a group fall back to primary */
+  stroke: var(--tone, var(--pf-primary));
+  stroke-width: 0.45;
+}
+.graph :is(line, g).is-off {
+  opacity: 0.15;
+}
+/* Coloured lines inside a lit group or around the hovered note. */
+.graph line.is-on {
+  stroke-width: 0.5;
+}
+.graph__halo {
+  fill: color-mix(in srgb, var(--tone, var(--pf-primary)) 18%, transparent);
+  stroke: var(--tone, var(--pf-primary));
+  stroke-width: 0.35;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.2s ease-out,
+    scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.graph g.is-on .graph__halo {
+  opacity: 0.55;
+  scale: 1;
+}
+.graph g.is-hover .graph__halo {
+  opacity: 1;
+  scale: 1.25;
+}
+.graph g .graph__dot {
+  transition:
+    scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1),
+    fill 0.2s;
+}
+.graph g.is-hover .graph__dot {
+  scale: 1.3;
+}
+.graph g.is-hover .graph__label {
+  fill: var(--pf-text);
+  font-weight: 700;
+}
+.graph g {
+  transition: opacity 0.2s;
+  cursor: default;
+}
+.graph__dot {
+  fill: color-mix(in srgb, var(--pf-text) 55%, var(--pf-surface));
+  transition:
+    r 0.2s,
+    fill 0.2s;
+}
+.graph__dot--tone {
+  fill: var(--tone);
+}
+.tone-claude {
+  --tone: #d97757;
+}
+.tone-obsidian {
+  --tone: #7c3aed;
+}
+:root[data-theme='dark'] .tone-obsidian {
+  --tone: #a78bfa;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tone-obsidian {
+    --tone: #a78bfa;
+  }
+}
+/* The two hubs: ringed notes with their logo, like the skill map's group hubs. */
+.graph .graph__dot--hub {
+  fill: var(--pf-surface);
+  stroke: var(--tone);
+  stroke-width: 0.6;
+}
+/* Hubs keep their halo on: a cheap stand-in for a glow filter. */
+.graph g:has(.graph__dot--hub) .graph__halo {
+  opacity: 0.45;
+  scale: 1.1;
+}
+.graph g:hover .graph__dot--hub {
+  fill: var(--pf-surface);
+}
+.graph__icon {
+  fill: var(--tone);
+  pointer-events: none;
+}
+.graph__pulse {
+  pointer-events: none;
+  fill: var(--tone);
+  transition: opacity 0.2s;
+}
+/* Flow keeps running during a hover; dots off the lit links just step back. */
+.graph__pulse.is-dim {
+  opacity: 0.35;
+}
+.graph__label--hub {
+  fill: var(--pf-text);
+  font-weight: 700;
+}
+.graph__caption {
+  position: relative;
+  max-width: 36ch;
+  margin: 0 auto;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.graph__legend {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.graph__legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  background: var(--pf-surface);
+  color: var(--pf-muted);
+  font: 600 0.75rem var(--pf-font-sans);
+  cursor: default;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.graph__legend button:is(:hover, :focus-visible, .is-on) {
+  border-color: var(--tone);
+  color: var(--pf-text);
+}
+.graph__dot-key {
+  display: inline-block;
+  margin-inline: 2px;
+  vertical-align: 0.05em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.graph__label {
+  fill: var(--pf-muted);
+  font: 500 2.6px var(--pf-font-sans);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.graph g.is-on .graph__label {
+  fill: var(--pf-text);
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---------- scroll reveal (only with JS; reduced motion shows everything at once) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js [data-reveal]:not([data-in]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- skills ---------- */
+.tone-blue {
+  --tone: var(--pf-primary);
+}
+.tone-violet {
+  --tone: var(--pf-violet);
+}
+.tone-green {
+  --tone: var(--pf-success);
+}
+.tone-amber {
+  --tone: var(--pf-warning);
+}
+.tone-pink {
+  --tone: #db2777;
+}
+.tone-cyan {
+  --tone: #0891b2;
+}
+:root[data-theme='dark'] .tone-cyan {
+  --tone: #22d3ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tone-cyan {
+    --tone: #22d3ee;
+  }
+}
+/* The map keeps its geometry; on narrow screens it pans inside its own box. */
+.skill-map {
+  --edge: color-mix(in srgb, var(--pf-text) 14%, transparent);
+  /* Node sizes follow the map's width, so the whole map scales down on phones. */
+  --core: min(104px, 11.5cqw);
+  --hub: min(60px, 6.6cqw);
+  --dot: min(44px, 5.2cqw);
+  position: relative;
+  container: skillmap / inline-size;
+  max-width: 1180px;
+  margin-inline: auto;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--pf-primary) 14%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--pf-text) 10%, transparent) 1px,
+        transparent 1.5px
+      )
+      0 0 / 22px 22px;
+}
+.skill-map {
+  aspect-ratio: var(--wa);
+}
+.skill-map__lines--tall {
+  display: none;
+}
+/* Every node is placed from --wl/--wt (wide) or --tl/--tt (tall). */
+.skill-map :is(.skill-map__core, .skill-hub, .skill-node) {
+  left: var(--wl);
+  top: var(--wt);
+}
+@media (max-width: 760px) {
+  .skill-map {
+    aspect-ratio: var(--ta);
+    max-width: 440px;
+  }
+  .skill-map__lines--wide {
+    display: none;
+  }
+  .skill-map__lines--tall {
+    display: block;
+  }
+  .skill-map :is(.skill-map__core, .skill-hub, .skill-node) {
+    left: var(--tl);
+    top: var(--tt);
+  }
+}
+.skill-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.skill-map__ring {
+  fill: none;
+  stroke: var(--edge);
+  stroke-dasharray: 2 6;
+}
+.skill-map__edge {
+  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transition:
+    stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s,
+    opacity 0.25s ease-out;
+}
+.skill-map__link {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  animation: skill-flow 2.4s linear infinite;
+}
+@keyframes skill-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.skill-map__nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-map__core,
+.skill-hub,
+.skill-node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  translate: -50% -28px;
+  transition: opacity 0.25s ease-out;
+}
+/* The core's ring carries all five group colours: everything branches from here. */
+.skill-map__core {
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: var(--core);
+  height: var(--core);
+  translate: -50% -50%;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  color: var(--pf-text);
+  font: 700 0.72rem var(--pf-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background:
+    radial-gradient(
+        circle at 50% 35%,
+        color-mix(in srgb, var(--pf-primary) 18%, var(--pf-surface)),
+        var(--pf-surface)
+      )
+      padding-box,
+    conic-gradient(
+        var(--pf-primary),
+        var(--pf-violet),
+        var(--pf-success),
+        var(--pf-warning),
+        #db2777,
+        #06b6d4,
+        var(--pf-primary)
+      )
+      border-box;
+  box-shadow: 0 0 48px color-mix(in srgb, var(--pf-primary) 30%, transparent);
+  animation: skill-pulse 3s ease-in-out infinite;
+}
+.skill-map__core svg {
+  width: 30%;
+  height: 30%;
+  color: var(--pf-primary);
+}
+@keyframes skill-pulse {
+  50% {
+    box-shadow: 0 0 72px color-mix(in srgb, var(--pf-primary) 45%, transparent);
+  }
+}
+.skill-hub__dot,
+.skill-node__dot {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pf-surface);
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+/* Group hubs: a larger ringed node in the group colour, with a slowly turning dashed orbit. */
+.skill-hub__dot {
+  position: relative;
+  width: var(--hub);
+  height: var(--hub);
+  color: var(--tone);
+  border: 2px solid var(--tone);
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in srgb, var(--tone) 26%, var(--pf-surface)),
+    var(--pf-surface)
+  );
+  box-shadow: 0 0 26px color-mix(in srgb, var(--tone) 40%, transparent);
+}
+.skill-hub__dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1.5px dashed color-mix(in srgb, var(--tone) 55%, transparent);
+  border-radius: 50%;
+  animation: skill-orbit 18s linear infinite;
+}
+@keyframes skill-orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+.skill-hub__dot svg {
+  width: 44%;
+  height: 44%;
+}
+.skill-hub:hover .skill-hub__dot {
+  transform: scale(1.08);
+}
+.skill-hub {
+  translate: -50% calc(var(--hub) / -2);
+  gap: 10px;
+}
+.skill-hub__label {
+  color: var(--tone);
+  font: 700 0.72rem var(--pf-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    0 0 4px var(--pf-bg),
+    0 0 8px var(--pf-bg);
+}
+.skill-node {
+  translate: -50% calc(var(--dot) / -2);
+}
+.skill-node__dot svg {
+  width: 46%;
+  height: 46%;
+}
+.skill-node__dot {
+  width: var(--dot);
+  height: var(--dot);
+  color: var(--pf-text);
+  border: 2px solid color-mix(in srgb, var(--tone) 60%, var(--pf-border));
+  text-decoration: none;
+}
+.skill-node.is-demo .skill-node__dot {
+  border-color: var(--tone);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--tone) 20%, transparent),
+    0 0 22px color-mix(in srgb, var(--tone) 50%, transparent);
+}
+.skill-node__dot:hover,
+.skill-node__dot:focus-visible {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--tone) 25%, transparent),
+    0 0 26px color-mix(in srgb, var(--tone) 55%, transparent);
+}
+.skill-node__label {
+  display: grid;
+  justify-items: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--pf-bg);
+}
+.skill-node__label small {
+  color: var(--tone);
+  font: 700 0.62rem var(--pf-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+/* Hovering a group dims the others (CSS :has, no JS). */
+.skill-map:has(.tone-blue:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-blue),
+.skill-map:has(.tone-violet:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-violet),
+.skill-map:has(.tone-green:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-green),
+.skill-map:has(.tone-amber:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-amber),
+.skill-map:has(.tone-pink:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-pink),
+.skill-map:has(.tone-cyan:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-cyan) {
+  opacity: 0.25;
+}
+/* Reveal: lines draw out from the hub, then nodes pop in ring by ring. */
+.js .skill-map:not([data-in]) .skill-map__edge {
+  stroke-dashoffset: 1;
+}
+.js .skill-map:not([data-in]) :is(.skill-hub, .skill-node) {
+  opacity: 0;
+  scale: 0.4;
+}
+.js .skill-map[data-in] :is(.skill-hub, .skill-node) {
+  animation: skill-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  animation-delay: calc(0.25s + var(--d, 0) * 0.2s);
+}
+@keyframes skill-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* Small screens: the map scales with its width (sizes above are in cqw); names hide, the
+   dots stay. Skill names remain in the DOM for screen readers. */
+@container skillmap (max-width: 720px) {
+  .skill-map__nodes,
+  .skill-map__core {
+    --core: 13cqw;
+    --hub: 8.4cqw;
+    --dot: 6.6cqw;
+  }
+  .skill-node__label,
+  .skill-hub__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .skill-map__core span {
+    display: none;
+  }
+  .skill-hub {
+    gap: 4px;
+  }
+  .skill-hub__dot::after {
+    inset: -4px;
+  }
+  .skill-node__dot,
+  .skill-hub__dot {
+    border-width: 1.5px;
+  }
+  .skill-map__edge {
+    stroke-width: 3.5;
+  }
+}
+
+/* ---------- demos ---------- */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--pf-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--pf-space-4);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out,
+    border-color 0.25s ease-out;
+}
+.demo-card:hover,
+.demo-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--pf-primary) 45%, var(--pf-border));
+  box-shadow: 0 20px 48px color-mix(in srgb, var(--pf-primary) 20%, transparent);
+}
+.demo-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--pf-space-2);
+  padding: var(--pf-space-4) var(--pf-space-2) var(--pf-space-2);
+}
+.demo-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf-space-2);
+}
+.demo-card__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.demo-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.demo-card__summary {
+  flex: 1;
+  color: var(--pf-muted);
+}
+.demo-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--pf-space-2);
+}
+.demo-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--pf-space-3);
+  color: var(--pf-primary);
+  font-weight: 700;
+}
+.demo-card__cta .pf-icon {
+  transition: transform 0.2s ease-out;
+}
+.demo-card:hover .demo-card__cta .pf-icon {
+  transform: translateX(4px);
+}
+
+/* demo artwork */
+.demo-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--pf-bg);
+}
+.art-frame {
+  fill: var(--pf-bg);
+  stroke: var(--pf-border);
+}
+.art-side,
+.art-col {
+  fill: color-mix(in srgb, var(--pf-surface) 60%, var(--pf-bg));
+}
+.art-card {
+  fill: var(--pf-surface);
+  stroke: var(--pf-border);
+}
+.art-code {
+  fill: #0f172a;
+}
+.art-muted {
+  fill: var(--pf-border);
+}
+.art-line-muted {
+  fill: var(--pf-border);
+  opacity: 0.6;
+}
+.art-accent {
+  fill: var(--pf-primary);
+}
+.art-violet {
+  fill: var(--pf-violet);
+}
+.art-ok {
+  fill: var(--pf-success);
+}
+.art-amber {
+  fill: var(--pf-warning);
+}
+.art-danger {
+  fill: var(--pf-danger);
+}
+.art-stroke {
+  fill: none;
+  stroke: var(--pf-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-ring {
+  fill: none;
+  stroke: var(--pf-border);
+  stroke-width: 7;
+}
+.art-ring-fill {
+  fill: none;
+  stroke: var(--pf-violet);
+  stroke-width: 7;
+  stroke-dasharray: 70 200;
+  stroke-linecap: round;
+  transform-origin: 269px 112px;
+}
+.art-lifted {
+  stroke: var(--pf-primary);
+  filter: drop-shadow(0 6px 8px rgb(15 23 42 / 25%));
+}
+.art-dot {
+  fill: var(--pf-primary);
+}
+.art-halo {
+  fill: var(--pf-primary);
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* idle loops (meaning: live data, moving card); paused until the card is revealed */
+.art-draw {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+}
+.js [data-in] .art-draw,
+.demo-card:hover .art-draw {
+  animation: draw 1.4s ease-out forwards;
+}
+.art-spin {
+  animation: spin 6s linear infinite;
+}
+.art-slide {
+  animation: slide 4s ease-in-out infinite;
+}
+.art-pulse {
+  animation: halo 2.2s ease-out infinite;
+}
+.art-type {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: type 3.2s ease-out infinite;
+}
+.art-row {
+  animation: fade-rise 0.5s ease-out both;
+}
+.js [data-reveal]:not([data-in]) .art-move {
+  animation-play-state: paused;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes slide {
+  0%,
+  15% {
+    transform: translate(0, 0);
+  }
+  45%,
+  60% {
+    transform: translate(82px, -30px);
+  }
+  90%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes halo {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes type {
+  0% {
+    transform: scaleX(0);
+  }
+  30%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- timeline, contact ---------- */
+.contact-card {
+  padding: var(--pf-space-8);
+}
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--pf-space-6);
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(var(--pf-primary), var(--pf-violet), transparent);
+}
+.timeline li {
+  position: relative;
+}
+.timeline__dot {
+  position: absolute;
+  top: 22px;
+  left: -28px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--pf-bg);
+  border-radius: 50%;
+  background: var(--pf-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-primary) 30%, transparent);
+}
+.timeline__card {
+  padding: var(--pf-space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .art-draw {
+    stroke-dashoffset: 0;
+  }
+}

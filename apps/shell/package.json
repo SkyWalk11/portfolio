@@ -1,0 +1,35 @@
+{
+  "name": "shell",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm kit && next dev --port ${PORT:-3100}",
+    "build": "pnpm kit && next build",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "kit": "rm -rf public/kit && mkdir -p public/kit && cp ../../packages/ui-kit/icons.svg ../../packages/ui-kit/logo.svg public/kit/"
+  },
+  "dependencies": {
+    "@pf/demo-bar": "workspace:*",
+    "@pf/skills": "workspace:*",
+    "@pf/ui-kit": "workspace:*",
+    "@pf/ui-tokens": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "16.38.1",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.15.0",
+    "eslint-config-next": "16.4.6",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "filament-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "node scripts/pack-laravel.mjs",
+    "dev": "node scripts/pack-laravel.mjs --if-missing && vite --port ${PORT:-3105}",
+    "build": "pnpm bundle && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@pf/demo-bar": "workspace:*",
+    "@pf/php-runtime": "workspace:*",
+    "@pf/ui-kit": "workspace:*",
+    "@pf/ui-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "10.15.0",
+    "fflate": "0.8.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.0"
+  }
+}

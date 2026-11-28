@@ -1,0 +1,10 @@
+{
+  "name": "@pf/ui-kit",
+  "private": true,
+  "exports": {
+    "./app.css": "./app.css",
+    "./icons.svg": "./icons.svg",
+    "./logo.svg": "./logo.svg",
+    "./illustrations/*": "./illustrations/*"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+.svelte-kit/
+vendor/
+*.zip
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

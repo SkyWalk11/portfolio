@@ -1,0 +1,57 @@
+[
+  {
+    "id": "next",
+    "product": "Nimbus",
+    "title": "SaaS dashboard",
+    "summary": "KPI cards, a revenue chart fetched in your browser and one pre-rendered page per customer.",
+    "href": "/demo/next/",
+    "icon": "nextdotjs",
+    "art": "dashboard",
+    "stack": ["Next.js 16", "React 19", "TypeScript", "Static export"],
+    "status": "live"
+  },
+  {
+    "id": "react",
+    "product": "Taskflow",
+    "title": "Project board",
+    "summary": "Drag-and-drop kanban with a reducer, a card details drawer and storage in your browser.",
+    "href": "/demo/react/",
+    "icon": "react",
+    "art": "kanban",
+    "stack": ["React 18", "Vite", "dnd-kit", "IndexedDB"],
+    "status": "live"
+  },
+  {
+    "id": "svelte",
+    "product": "Pulse",
+    "title": "Live analytics",
+    "summary": "A simulated real-time event stream with a live regions map, built on Svelte stores.",
+    "href": "/demo/svelte/",
+    "icon": "svelte",
+    "art": "live",
+    "stack": ["SvelteKit 3", "Svelte 5", "Stores", "Prerendered"],
+    "status": "live"
+  },
+  {
+    "id": "php",
+    "product": "Products API",
+    "title": "PHP in the browser",
+    "summary": "Real PHP via WebAssembly: a JSON API on SQLite, a page rendered by PHP and a code playground.",
+    "href": "/demo/php/",
+    "icon": "php",
+    "art": "php",
+    "stack": ["PHP 8.3", "php-wasm", "PDO SQLite", "Service Worker"],
+    "status": "live"
+  },
+  {
+    "id": "laravel",
+    "product": "Mekong Admin",
+    "title": "Admin panel (Filament)",
+    "summary": "A real Laravel + Filament admin booted from a zip in your browser: customers, orders, filters, charts, Livewire forms.",
+    "href": "/demo/filament/",
+    "icon": "laravel",
+    "art": "laravel",
+    "stack": ["Laravel 13", "Filament 5", "Livewire 4", "php-wasm"],
+    "status": "live"
+  }
+]

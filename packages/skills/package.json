@@ -1,0 +1,20 @@
+{
+  "name": "@pf/skills",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./skills.json": "./skills.json"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

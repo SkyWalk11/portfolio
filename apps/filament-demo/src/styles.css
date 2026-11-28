@@ -1,0 +1,136 @@
+/* Filament demo host only — everything shared comes from @pf/ui-kit/app.css. */
+
+.mono,
+code {
+  font-family: var(--pf-font-mono);
+}
+.resets .pf-icon {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 600px) {
+  .resets {
+    display: none;
+  }
+}
+
+#view-admin,
+#view-how {
+  display: grid;
+  gap: var(--pf-space-6);
+  align-content: start;
+}
+
+/* products frame: fixed height so nothing shifts when PHP finishes booting */
+.stage {
+  height: 760px;
+  padding: 0;
+  overflow: hidden;
+}
+.stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.loader {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--pf-space-2);
+  height: 100%;
+  padding: var(--pf-space-4);
+  text-align: center;
+}
+.loader p {
+  margin: 0;
+}
+.loader__icon {
+  width: 40px;
+  height: 40px;
+  color: var(--pf-primary);
+  animation: bob 1.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.loader__bar {
+  width: min(360px, 70vw);
+}
+.loader__bar > span {
+  width: 100%;
+  transform: scaleX(0);
+}
+
+/* PoC pages */
+.poc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-space-2);
+  margin: var(--pf-space-4) 0 var(--pf-space-3);
+}
+.poc-frame {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: #fff;
+}
+
+/* how it's built */
+.flow-scroll {
+  overflow-x: auto;
+  margin: var(--pf-space-4) 0 0;
+}
+.flow {
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+.flow-box {
+  fill: var(--pf-bg);
+  stroke: var(--pf-primary);
+  stroke-width: 1.5;
+}
+.flow-label {
+  fill: var(--pf-text);
+  font: 600 14px var(--pf-font-mono);
+}
+.flow-sub {
+  fill: var(--pf-muted);
+  font: 12px var(--pf-font-sans);
+}
+.flow-arrow {
+  stroke: var(--pf-primary);
+  stroke-width: 2;
+  fill: none;
+}
+.flow-arrowhead {
+  fill: var(--pf-primary);
+}
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--pf-space-2) var(--pf-space-6);
+  margin: var(--pf-space-4) 0;
+}
+.versions div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--pf-border);
+}
+.versions dt {
+  color: var(--pf-muted);
+}
+.versions dd {
+  margin: 0;
+}
+.built-list {
+  padding-left: 1.2em;
+}
+.built-list li + li {
+  margin-top: var(--pf-space-2);
+}

@@ -1,0 +1,210 @@
+/* Next demo only — everything shared comes from @pf/ui-kit/app.css. */
+
+.mode {
+  font-family: var(--pf-font-mono);
+  font-size: 0.7rem;
+}
+
+/* search results popover */
+.pf-search {
+  isolation: isolate;
+}
+.search-results {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--pf-space-2);
+  list-style: none;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow-card);
+}
+.search-results li {
+  padding: 6px 8px;
+}
+.search-results a {
+  display: block;
+  margin: -6px -8px;
+  padding: 8px;
+  border-radius: var(--pf-radius-sm);
+  color: var(--pf-text);
+  text-decoration: none;
+}
+.search-results a:hover,
+.search-results a:focus-visible {
+  background: var(--pf-bg);
+}
+@media (max-width: 600px) {
+  .pf-search kbd {
+    display: none;
+  }
+}
+
+/* table: avatar + name cell */
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-3);
+}
+.who a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.who__sub {
+  display: block;
+}
+
+/* revenue chart */
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--pf-space-3);
+  margin-bottom: var(--pf-space-3);
+}
+.chart-head p {
+  margin: 0;
+}
+.chart-head__value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mrr-chart {
+  aspect-ratio: 640 / 240; /* reserves the height before metrics.json arrives (no CLS) */
+}
+.chart-tip {
+  fill: var(--pf-primary-fill);
+}
+.chart-tip__text {
+  fill: var(--pf-primary-contrast);
+  font: 700 12px var(--pf-font-sans);
+}
+
+/* donut */
+.donut {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pf-space-6);
+}
+.donut__svg {
+  width: 100%;
+  height: auto;
+}
+.donut__track {
+  fill: none;
+  stroke: var(--pf-bg);
+  stroke-width: 16;
+}
+.donut__value {
+  fill: var(--pf-text);
+  font: 700 17px var(--pf-font-sans);
+}
+.donut__sub {
+  fill: var(--pf-muted);
+  font: 11px var(--pf-font-sans);
+}
+@media (min-width: 1000px) and (max-width: 1250px) {
+  .donut {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .donut .pf-legend {
+    width: 100%;
+  }
+}
+
+/* customer facts + usage bars */
+.facts {
+  margin: 0;
+}
+.facts div {
+  padding: var(--pf-space-4);
+}
+.facts dt {
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+.facts dd {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.bar {
+  fill: var(--pf-primary);
+}
+.bar-track {
+  fill: var(--pf-bg);
+}
+
+/* how it's built: infographic + versions */
+.flow-scroll {
+  overflow-x: auto;
+  margin: var(--pf-space-4) 0;
+}
+.flow {
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+.flow-box {
+  fill: var(--pf-bg);
+  stroke: var(--pf-primary);
+  stroke-width: 1.5;
+}
+.flow-label {
+  fill: var(--pf-text);
+  font: 600 14px var(--pf-font-mono);
+}
+.flow-sub {
+  fill: var(--pf-muted);
+  font: 12px var(--pf-font-sans);
+}
+.flow-arrow {
+  stroke: var(--pf-primary);
+  stroke-width: 2;
+  fill: none;
+}
+.flow-arrowhead {
+  fill: var(--pf-primary);
+}
+.pf-card h3 {
+  margin: var(--pf-space-4) 0 0;
+  font-size: 0.95rem;
+  color: var(--pf-muted);
+}
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--pf-space-2) var(--pf-space-6);
+  margin: var(--pf-space-4) 0;
+}
+.versions div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--pf-border);
+}
+.versions dt {
+  color: var(--pf-muted);
+}
+.versions dd {
+  margin: 0;
+}
+.built-list {
+  padding-left: 1.2em;
+}
+.built-list li + li {
+  margin-top: var(--pf-space-2);
+}
+.plan-table {
+  margin-top: var(--pf-space-6);
+}
+.usage-chart {
+  max-height: 260px;
+}

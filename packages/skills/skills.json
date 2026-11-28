@@ -1,0 +1,279 @@
+[
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "branch": "Frontend",
+    "icon": "typescript",
+    "level": 4,
+    "years": 5,
+    "description": "Strict-mode TypeScript across frontends, Node services and shared packages.",
+    "children": ["react", "svelte"]
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "branch": "Frontend",
+    "icon": "react",
+    "level": 4,
+    "years": 5,
+    "description": "Hooks, reducers and context. Demo: a kanban board with drag and drop, persisted in IndexedDB.",
+    "demoPath": "/demo/react/",
+    "children": ["nextjs"]
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "branch": "Frontend",
+    "icon": "nextdotjs",
+    "level": 4,
+    "years": 3,
+    "description": "App Router, static export and SSG. Demo: a SaaS dashboard pre-rendered with generateStaticParams.",
+    "demoPath": "/demo/next/",
+    "children": []
+  },
+  {
+    "id": "svelte",
+    "name": "SvelteKit",
+    "branch": "Frontend",
+    "icon": "svelte",
+    "level": 3,
+    "years": 2,
+    "description": "Compile-time reactivity, stores and transitions. Demo: a live analytics feed, fully prerendered.",
+    "demoPath": "/demo/svelte/",
+    "children": []
+  },
+  {
+    "id": "tailwind",
+    "name": "Tailwind CSS",
+    "branch": "Frontend",
+    "icon": "tailwindcss",
+    "level": 4,
+    "years": 4,
+    "description": "Utility-first styling on top of shared design tokens.",
+    "children": []
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "branch": "Backend",
+    "icon": "php",
+    "level": 5,
+    "years": 8,
+    "description": "Modern PHP 8. Demo: real PHP running in your browser via WebAssembly, with a REST API and a live playground.",
+    "demoPath": "/demo/php/",
+    "children": ["laravel"]
+  },
+  {
+    "id": "laravel",
+    "name": "Laravel",
+    "branch": "Backend",
+    "icon": "laravel",
+    "level": 5,
+    "years": 6,
+    "description": "Eloquent, queues, APIs and multi-tenant SaaS. Demo runs Laravel itself in php-wasm.",
+    "demoPath": "/demo/filament/",
+    "children": ["filament", "mysql"]
+  },
+  {
+    "id": "filament",
+    "name": "Filament",
+    "branch": "Backend",
+    "icon": "laravel",
+    "level": 4,
+    "years": 3,
+    "description": "Admin panels with resources, filters, widgets and charts. Demo: a CRUD panel on SQLite in your browser.",
+    "demoPath": "/demo/filament/",
+    "children": []
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "branch": "Backend",
+    "icon": "nodedotjs",
+    "level": 4,
+    "years": 5,
+    "description": "REST and event-driven services, workers and tooling.",
+    "children": ["redis", "pubnub"]
+  },
+  {
+    "id": "pubnub",
+    "name": "PubNub",
+    "branch": "Backend",
+    "icon": "pubnub",
+    "level": 3,
+    "years": 2,
+    "description": "Realtime pub/sub messaging: live updates, presence and in-app chat.",
+    "children": []
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "branch": "Backend",
+    "icon": "go",
+    "level": 3,
+    "years": 2,
+    "description": "Small, fast HTTP services and CLIs.",
+    "children": ["postgresql"]
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "branch": "Backend",
+    "icon": "csharp",
+    "level": 3,
+    "years": 2,
+    "description": "Modern C# on .NET: LINQ, async/await and strongly typed domain code.",
+    "children": ["aspnet", "winapp"]
+  },
+  {
+    "id": "aspnet",
+    "name": "ASP.NET Core",
+    "branch": "Backend",
+    "icon": "dotnet",
+    "level": 3,
+    "years": 2,
+    "description": "Web APIs and MVC apps with Entity Framework Core and dependency injection.",
+    "children": ["sqlite"]
+  },
+  {
+    "id": "winapp",
+    "name": "Windows apps",
+    "branch": "Backend",
+    "icon": "winapp",
+    "level": 3,
+    "years": 2,
+    "description": "Windows desktop apps with WinForms and WPF.",
+    "children": []
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "branch": "Database",
+    "icon": "postgresql",
+    "level": 4,
+    "years": 6,
+    "description": "Schema design, indexing, query tuning and migrations.",
+    "children": []
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "branch": "Database",
+    "icon": "mysql",
+    "level": 4,
+    "years": 7,
+    "description": "Production MySQL behind Laravel apps; replication and backups.",
+    "children": []
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "branch": "Database",
+    "icon": "sqlite",
+    "level": 4,
+    "years": 5,
+    "description": "Embedded databases — the PHP and Filament demos run SQLite inside WebAssembly.",
+    "demoPath": "/demo/php/",
+    "children": []
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "branch": "Database",
+    "icon": "redis",
+    "level": 3,
+    "years": 4,
+    "description": "Caching, queues, rate limiting and pub/sub.",
+    "children": []
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "branch": "DevOps/Infra",
+    "icon": "docker",
+    "level": 4,
+    "years": 5,
+    "description": "Multi-stage images and Compose stacks for local and production.",
+    "children": ["nginx"]
+  },
+  {
+    "id": "nginx",
+    "name": "Nginx",
+    "branch": "DevOps/Infra",
+    "icon": "nginx",
+    "level": 3,
+    "years": 5,
+    "description": "Reverse proxy, TLS and caching in front of PHP-FPM and Node.",
+    "children": []
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions",
+    "branch": "DevOps/Infra",
+    "icon": "githubactions",
+    "level": 4,
+    "years": 4,
+    "description": "CI/CD pipelines — this site builds six apps with Turborepo and deploys to GitHub Pages.",
+    "children": []
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "branch": "DevOps/Infra",
+    "icon": "linux",
+    "level": 4,
+    "years": 8,
+    "description": "Server administration, systemd, shell scripting.",
+    "children": ["docker"]
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "branch": "Tools",
+    "icon": "git",
+    "level": 5,
+    "years": 8,
+    "description": "Branching strategies, rebasing and code review workflows.",
+    "children": ["github-actions"]
+  },
+  {
+    "id": "postman",
+    "name": "Postman",
+    "branch": "Tools",
+    "icon": "postman",
+    "level": 4,
+    "years": 5,
+    "description": "API design, collections and contract testing.",
+    "children": []
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "branch": "Tools",
+    "icon": "grafana",
+    "level": 3,
+    "years": 2,
+    "description": "Dashboards and alerting on Prometheus and Loki.",
+    "children": []
+  },
+  {
+    "id": "claude",
+    "name": "Claude Code",
+    "branch": "AI",
+    "icon": "claude",
+    "level": 4,
+    "years": 1,
+    "description": "Claude Code as a pair programmer: planning tasks, implementing, reviewing and writing docs.",
+    "children": ["obsidian"]
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "branch": "AI",
+    "icon": "obsidian",
+    "level": 4,
+    "years": 1,
+    "description": "An Obsidian vault as long-term memory: project notes, decisions and session logs that Claude reads and updates.",
+    "children": []
+  }
+]

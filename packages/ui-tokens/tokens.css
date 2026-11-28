@@ -1,0 +1,116 @@
+/* Shared design tokens. Every app imports this once. Theme = data-theme on <html>. */
+:root {
+  --pf-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pf-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --pf-radius: 10px;
+  --pf-radius-sm: 6px;
+  --pf-space-1: 4px;
+  --pf-space-2: 8px;
+  --pf-space-3: 12px;
+  --pf-space-4: 16px;
+  --pf-space-6: 24px;
+  --pf-space-8: 32px;
+  --pf-bar-height: 44px;
+
+  --pf-bg: #f8fafc;
+  --pf-surface: #ffffff;
+  --pf-text: #0f172a;
+  --pf-muted: #475569;
+  --pf-border: #e2e8f0;
+  --pf-accent: #0369a1;
+  --pf-accent-contrast: #ffffff;
+  --pf-ok: #15803d;
+  --pf-warn: #b45309;
+  /* App-shell + status tokens (used by @pf/ui-kit). */
+  --pf-sidebar-bg: #0f1d3a;
+  --pf-sidebar-text: #c7d2e4;
+  --pf-sidebar-muted: #8ea0bd;
+  --pf-sidebar-active: #2563eb;
+  --pf-primary: #2563eb;
+  /* filled backgrounds behind white text (buttons, tips): ≥ 4.5:1 in both themes */
+  --pf-primary-fill: #2563eb;
+  --pf-primary-contrast: #ffffff;
+  --pf-success: #15803d;
+  --pf-success-soft: #dcfce7;
+  --pf-warning: #b45309;
+  --pf-warning-soft: #fef3c7;
+  --pf-danger: #b91c1c;
+  --pf-danger-soft: #fee2e2;
+  --pf-info: #1d4ed8;
+  --pf-info-soft: #dbeafe;
+  --pf-violet: #7c3aed;
+  --pf-violet-soft: #ede9fe;
+  --pf-shadow-card: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 16px rgb(15 23 42 / 6%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --pf-bg: #0b1120;
+    --pf-surface: #131c2e;
+    --pf-text: #e2e8f0;
+    --pf-muted: #94a3b8;
+    --pf-border: #1e293b;
+    --pf-accent: #38bdf8;
+    --pf-accent-contrast: #0b1120;
+    --pf-ok: #4ade80;
+    --pf-warn: #fbbf24;
+    --pf-sidebar-bg: #0a1426;
+    --pf-sidebar-text: #c7d2e4;
+    --pf-sidebar-muted: #7f90ad;
+    --pf-sidebar-active: #2563eb;
+    --pf-primary: #3b82f6;
+    --pf-primary-fill: #2563eb;
+    --pf-primary-contrast: #ffffff;
+    --pf-success: #4ade80;
+    --pf-success-soft: rgb(74 222 128 / 14%);
+    --pf-warning: #fbbf24;
+    --pf-warning-soft: rgb(251 191 36 / 14%);
+    --pf-danger: #f87171;
+    --pf-danger-soft: rgb(248 113 113 / 14%);
+    --pf-info: #60a5fa;
+    --pf-info-soft: rgb(96 165 250 / 14%);
+    --pf-violet: #a78bfa;
+    --pf-violet-soft: rgb(167 139 250 / 14%);
+    --pf-shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --pf-bg: #0b1120;
+  --pf-surface: #131c2e;
+  --pf-text: #e2e8f0;
+  --pf-muted: #94a3b8;
+  --pf-border: #1e293b;
+  --pf-accent: #38bdf8;
+  --pf-accent-contrast: #0b1120;
+  --pf-ok: #4ade80;
+  --pf-warn: #fbbf24;
+  --pf-sidebar-bg: #0a1426;
+  --pf-sidebar-text: #c7d2e4;
+  --pf-sidebar-muted: #7f90ad;
+  --pf-sidebar-active: #2563eb;
+  --pf-primary: #3b82f6;
+  --pf-primary-fill: #2563eb;
+  --pf-primary-contrast: #ffffff;
+  --pf-success: #4ade80;
+  --pf-success-soft: rgb(74 222 128 / 14%);
+  --pf-warning: #fbbf24;
+  --pf-warning-soft: rgb(251 191 36 / 14%);
+  --pf-danger: #f87171;
+  --pf-danger-soft: rgb(248 113 113 / 14%);
+  --pf-info: #60a5fa;
+  --pf-info-soft: rgb(96 165 250 / 14%);
+  --pf-violet: #a78bfa;
+  --pf-violet-soft: rgb(167 139 250 / 14%);
+  --pf-shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+
+/* Reserve the shared top bar's height before its script defines it, so prerendered pages
+   don't shift down when it appears (bar height + 1px bottom border). */
+pf-demo-bar:not(:defined) {
+  display: block;
+  height: calc(var(--pf-bar-height) + 1px);
+}

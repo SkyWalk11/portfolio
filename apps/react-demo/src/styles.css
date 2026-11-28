@@ -1,0 +1,231 @@
+/* React demo only — everything shared comes from @pf/ui-kit/app.css. */
+
+kbd {
+  border: 1px solid var(--pf-border);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.persist {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .persist {
+    display: none;
+  }
+}
+.kpi-progress {
+  flex: 1;
+}
+
+/* board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: var(--pf-space-4);
+  align-items: start;
+  position: relative; /* keeps absolutely positioned sr-only labels inside the scroller */
+  overflow-x: auto; /* phones scroll the board, never the page */
+  padding-bottom: var(--pf-space-2);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-3);
+  padding: var(--pf-space-3);
+  background: color-mix(in srgb, var(--pf-surface) 55%, var(--pf-bg));
+  border: 1px solid var(--pf-border);
+  border-radius: calc(var(--pf-radius) + 4px);
+  transition: border-color 0.15s ease-out;
+}
+.column.over {
+  border-color: var(--pf-primary);
+}
+.column h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  margin: 0;
+  padding: 2px 4px;
+  font-size: 0.95rem;
+}
+.count {
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-muted);
+  font: 600 0.75rem/1.6 var(--pf-font-sans);
+}
+.col-dot--todo {
+  color: var(--pf-info);
+}
+.col-dot--doing {
+  color: var(--pf-warning);
+}
+.col-dot--done {
+  color: var(--pf-success);
+}
+.cards {
+  display: grid;
+  gap: var(--pf-space-2);
+  min-height: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cards .pf-empty {
+  padding: var(--pf-space-4);
+  border: 1px dashed var(--pf-border);
+  border-radius: var(--pf-radius);
+}
+
+/* card */
+.card {
+  position: relative;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow-card);
+  transition:
+    opacity 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--pf-primary) 45%, var(--pf-border));
+}
+.card--dim {
+  opacity: 0.35;
+}
+.drag {
+  display: grid;
+  gap: var(--pf-space-2);
+  padding: var(--pf-space-3) 44px var(--pf-space-3) var(--pf-space-3);
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.drag p {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.card__tags,
+.card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf-space-2);
+}
+.card__foot {
+  justify-content: space-between;
+}
+.card__foot .pf-avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+}
+.card__foot .pf-icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+.card__open {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.add {
+  display: flex;
+  gap: var(--pf-space-2);
+}
+.add .pf-input {
+  flex: 1;
+}
+
+/* drawer */
+.drawer-facts {
+  display: grid;
+  gap: var(--pf-space-3);
+  margin: 0;
+}
+.drawer-facts div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+}
+.drawer-facts dt {
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+.drawer-facts dd {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  margin: 0;
+}
+.drawer-facts .pf-avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+}
+.drawer-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pf-space-2);
+}
+
+/* how it's built */
+.flow-scroll {
+  overflow-x: auto;
+  margin: var(--pf-space-4) 0;
+}
+.flow {
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+.flow-box {
+  fill: var(--pf-bg);
+  stroke: var(--pf-primary);
+  stroke-width: 1.5;
+}
+.flow-label {
+  fill: var(--pf-text);
+  font: 600 14px var(--pf-font-mono);
+}
+.flow-sub {
+  fill: var(--pf-muted);
+  font: 12px var(--pf-font-sans);
+}
+.flow-arrow {
+  stroke: var(--pf-primary);
+  stroke-width: 2;
+  fill: none;
+}
+.flow-arrowhead {
+  fill: var(--pf-primary);
+}
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--pf-space-2) var(--pf-space-6);
+  margin: var(--pf-space-4) 0;
+}
+.versions div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--pf-border);
+}
+.versions dt {
+  color: var(--pf-muted);
+}
+.versions dd {
+  margin: 0;
+}
+.built-list {
+  padding-left: 1.2em;
+}
+.built-list li + li {
+  margin-top: var(--pf-space-2);
+}

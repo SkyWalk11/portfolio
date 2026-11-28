@@ -1,0 +1,29 @@
+{
+  "name": "pf-portfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "prettier": "@pf/config/prettier",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "assemble": "node scripts/assemble.mjs",
+    "preview": "node scripts/assemble.mjs && node scripts/preview.mjs",
+    "test:dist": "node --test scripts/dist.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "prettier-plugin-svelte": "4.2.0",
+    "svelte": "5.59.2"
+  }
+}

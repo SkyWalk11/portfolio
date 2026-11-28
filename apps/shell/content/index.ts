@@ -1,0 +1,44 @@
+import profileJson from './profile.json';
+import experienceJson from './experience.json';
+import demosJson from './demos.json';
+
+export interface Profile {
+  name: string;
+  role: string;
+  tagline: string;
+  bio: string;
+  location: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  siteUrl: string;
+  repoUrl: string;
+}
+
+export interface Experience {
+  role: string;
+  company: string;
+  start: string;
+  end: string;
+  summary: string;
+}
+
+export const profile: Profile = profileJson;
+export const experience: Experience[] = experienceJson;
+
+/** A sample app on this site, built with its own stack (shown as a clickable card on the home page). */
+export interface Demo {
+  id: string;
+  product: string;
+  title: string;
+  summary: string;
+  /** Path without BASE_PATH, e.g. "/demo/next/". */
+  href: string;
+  /** simple-icons slug of the main framework. */
+  icon: string;
+  art: 'dashboard' | 'kanban' | 'live' | 'php' | 'laravel';
+  stack: string[];
+  status: 'live' | 'preview';
+}
+
+export const demos = demosJson as Demo[];

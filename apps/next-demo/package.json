@@ -1,0 +1,32 @@
+{
+  "name": "next-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/generate-data.mjs",
+    "dev": "pnpm data && pnpm kit && next dev --port ${PORT:-3103}",
+    "build": "pnpm data && pnpm kit && next build",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test scripts/*.test.mjs",
+    "kit": "rm -rf public/kit && mkdir -p public/kit && cp -R ../../packages/ui-kit/icons.svg ../../packages/ui-kit/logo.svg ../../packages/ui-kit/illustrations public/kit/"
+  },
+  "dependencies": {
+    "@pf/demo-bar": "workspace:*",
+    "@pf/ui-kit": "workspace:*",
+    "@pf/ui-tokens": "workspace:*",
+    "framer-motion": "14.14.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.15.0",
+    "eslint-config-next": "16.4.6",
+    "typescript": "6.0.3"
+  }
+}

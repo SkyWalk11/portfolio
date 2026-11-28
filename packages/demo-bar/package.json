@@ -1,0 +1,18 @@
+{
+  "name": "@pf/demo-bar",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/theme.ts",
+    "./element": "./src/element.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3"
+  }
+}

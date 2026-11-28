@@ -1,0 +1,26 @@
+{
+  "name": "@pf/php-runtime",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/client.ts",
+    "./worker": "./src/worker.ts",
+    "./vite": "./src/vite.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@php-wasm/universal": "3.1.64",
+    "@php-wasm/web": "3.1.64",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "@pf/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.0"
+  }
+}

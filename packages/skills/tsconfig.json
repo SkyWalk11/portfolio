@@ -1,0 +1,1 @@
+{ "extends": "@pf/config/tsconfig.base.json", "include": ["*.ts", "skills.json"] }
