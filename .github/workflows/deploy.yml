@@ -20,7 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BASE_PATH: '' # user site; set to /<repo> for a project site
+      BASE_PATH: /portfolio # project site: served at skywalk11.github.io/portfolio/
     steps:
       - uses: actions/checkout@v4
         with:

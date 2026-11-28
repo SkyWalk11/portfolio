@@ -134,10 +134,13 @@ its import to `apps/shell/components/brand-icons.ts`. `pnpm test` validates the 
 
 ## Deployment
 
-1. Create the repo **`<username>.github.io`** (user site, served at `/`). For a project site,
-   set `BASE_PATH: /<repo>` in `.github/workflows/deploy.yml`.
-2. Fill in `apps/shell/content/profile.json`, `projects.json` and `experience.json` (they ship
-   with `[placeholder]` values), plus `siteUrl` / `repoUrl`.
+1. The repo is **`SkyWalk11/portfolio`**, a project site served at
+   **https://skywalk11.github.io/portfolio/**, so `.github/workflows/deploy.yml` builds with
+   `BASE_PATH: /portfolio`. (A `<username>.github.io` repo would be served at `/`: set
+   `BASE_PATH: ''`.) To preview with the same paths locally:
+   `BASE_PATH=/portfolio pnpm build && BASE_PATH=/portfolio pnpm preview`.
+2. Fill in `apps/shell/content/profile.json` and `experience.json` (they ship
+   with `[placeholder]` values). `siteUrl` / `repoUrl` already point at SkyWalk11.
 3. **Settings → Pages → Source: GitHub Actions.**
 4. Run the workflow: **Actions → Deploy to GitHub Pages → Run workflow**. It's manual-only for
    now (no `push` trigger); add `push: branches: [main]` under `on:` in
