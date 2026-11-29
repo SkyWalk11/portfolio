@@ -1,0 +1,1 @@
+var e={pageview:`info`,signup:`violet`,purchase:`success`,error:`danger`};export{e as t};

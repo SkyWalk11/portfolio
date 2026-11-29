@@ -1,0 +1,38 @@
+1:"$Sreact.fragment"
+2:"/portfolio/demo/next/_next/static/chunks/0lku2iinxuv6k.js"
+3:I[22580,["$2"],"DemoBar"]
+4:I[86856,["$2"],"Shell"]
+5:I[84977,["$2"],"default"]
+6:I[59322,["$2"],"default"]
+7:I[27996,["$2"],""]
+e:"/portfolio/demo/next/_next/static/chunks/421qzdqpw3wr9.js"
+f:I[95762,["$2","$e"],"Infographic"]
+17:"ViewportBoundary"
+18:I[23945,["$2"],"$17"]
+19:"MetadataBoundary"
+1a:I[23945,["$2"],"$19"]
+1b:"$Sreact.suspense"
+1c:I[28911,["$2"],"IconMark"]
+:HL["/portfolio/demo/next/_next/static/chunks/05vtu23-5q1bo.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","div",null,{"className":"pf-page-head","children":["$","div",null,{"children":[["$","h1",null,{"children":"How it's built"}],["$","p",null,{"children":["Next.js static export: ",27," HTML pages written at build time from"," ",24," customers × ",12," months of generated data."]}]]}]}],["$","$Lf",null,{}],["$","section",null,{"className":"pf-card","aria-labelledby":"built-title","children":[["$","h2",null,{"id":"built-title","className":"pf-card__title","children":"How it's built"}],["$","dl",null,{"className":"versions","children":[["$","div","Next.js",{"children":[["$","dt",null,{"children":"Next.js"}],["$","dd",null,{"children":["$","code",null,{"children":"16.4.6"}]}]]}],["$","div","React",{"children":[["$","dt",null,{"children":"React"}],["$","dd",null,{"children":["$","code",null,{"children":"19.3.1"}]}]]}],["$","div","framer-motion",{"children":[["$","dt",null,{"children":"framer-motion"}],["$","dd",null,{"children":["$","code",null,{"children":"14.14.0"}]}]]}],["$","div","TypeScript",{"children":[["$","dt",null,{"children":"TypeScript"}],["$","dd",null,{"children":["$","code",null,{"children":"6.0.3"}]}]]}]]}],["$","ul",null,{"className":"pf-muted built-list","children":[["$","li",null,{"children":[["$","strong",null,{"children":"Static export:"}]," ",["$","code",null,{"children":"output: 'export'"}]," with"," ",["$","code",null,{"children":"basePath: '/demo/next'"}]," and ",["$","code",null,{"children":"trailingSlash"}]," writes one"," ",["$","code",null,{"children":"index.html"}]," per route; GitHub Pages just serves files."]}],["$","li",null,{"children":[["$","strong",null,{"children":"Data pipeline:"}]," ",["$","code",null,{"children":"scripts/generate-data.mjs"}]," runs before"," ",["$","code",null,{"children":"next build"}]," and writes deterministic JSON; server components read it with"," ",["$","code",null,{"children":"fs"}]," at build time."]}],["$","li",null,{"children":[["$","strong",null,{"children":"SSG per item:"}]," ",["$","code",null,{"children":"generateStaticParams"}]," +"," ",["$","code",null,{"children":"dynamicParams = false"}]," pre-renders every ",["$","code",null,{"children":"/customers/[id]/"}],"."]}],["$","li",null,{"children":[["$","strong",null,{"children":"CSR:"}]," the MRR chart is a client component that ","$L10","es"," ","$L11","; hand-drawn SVG, no chart library."]}],"$L12"]}],"$L13"]}]],["$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":"how-its-built","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/portfolio/demo/next/_next/static/chunks/05vtu23-5q1bo.css","precedence":"next"}],["$","script","script-0",{"src":"/portfolio/demo/next/_next/static/chunks/0lku2iinxuv6k.js","async":true}]],["$","html",null,{"lang":"en","data-theme":"dark","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var t=localStorage.getItem('pf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}"}}]}],["$","body",null,{"children":[["$","$L3",null,{}],["$","$L4",null,{"customers":[{"id":"1","company":"Hooli Health","name":"Margaret Torvalds"},{"id":"2","company":"Wayne Labs","name":"Ada Thompson"},{"id":"3","company":"Acme Labs","name":"Grace Thompson"},{"id":"4","company":"Initech Labs","name":"Linus Torvalds"},{"id":"5","company":"Hooli Health","name":"Grace Thompson"},{"id":"6","company":"Hooli Health","name":"Ada Liskov"},{"id":"7","company":"Soylent Health","name":"Barbara Hamilton"},{"id":"8","company":"Globex Logistics","name":"Linus Liskov"},{"id":"9","company":"Globex Analytics","name":"Guido Liskov"},{"id":"10","company":"Umbrella Logistics","name":"Ken Thompson"},{"id":"11","company":"Acme Analytics","name":"Ada Hopper"},{"id":"12","company":"Hooli Health","name":"Linus Hopper"},{"id":"13","company":"Stark Systems","name":"Ken Liskov"},{"id":"14","company":"Umbrella Logistics","name":"Guido Liskov"},{"id":"15","company":"Umbrella Cloud","name":"Ken Thompson"},{"id":"16","company":"Umbrella Analytics","name":"Ada Liskov"},{"id":"17","company":"Wayne Analytics","name":"Ada Liskov"},{"id":"18","company":"Hooli Cloud","name":"Grace Ritchie"},{"id":"19","company":"Stark Logistics","name":"Barbara Hopper"},{"id":"20","company":"Umbrella Cloud","name":"Grace Liskov"},{"id":"21","company":"Stark Systems","name":"Ken Liskov"},{"id":"22","company":"Initech Logistics","name":"Ada Lovelace"},{"id":"23","company":"Initech Logistics","name":"Ken Torvalds"},{"id":"24","company":"Wayne Systems","name":"Ada Ritchie"}],"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","h1",null,{"children":"Not found"}],["$","p",null,{"children":["$","$L7",null,{"href":"/","children":"Back to the dashboard"}]}]],[]]}]}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"How it's built · Nimbus (Next.js demo)"}],["$","meta","1",{"name":"description","content":"A SaaS dashboard pre-rendered with Next.js static export, running on GitHub Pages."}],["$","link","2",{"rel":"icon","href":"/portfolio/icon.svg"}],["$","$L1c","3",{}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$9"}},"a":"$@1e","u":"$@1f","b":"Ec2L9-RubNH1OVbL-niDJ"}
+20:I[23945,["$2"],"OutletBoundary"]
+10:["$","code",null,{"children":"fetch()"}]
+11:["$","code",null,{"children":"metrics.json"}]
+12:["$","li",null,{"children":[["$","strong",null,{"children":"Runtime proof:"}]," the top bar shows ",["$","code",null,{"children":"window.next.version"}]," from the bundle you loaded, plus the deployed commit."]}]
+13:["$","p",null,{"children":["$","a",null,{"href":"https://github.com/SkyWalk11/portfolio/tree/main/apps/next-demo","children":"Source on GitHub"}]}]
+14:["$","script","script-0",{"src":"/portfolio/demo/next/_next/static/chunks/421qzdqpw3wr9.js","async":true}]
+15:["$","$L20",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+9:300
+21:null
+1f:true
+9:C
+1e:0
+b:"$undefined"
+8:"$undefined"
+1d:"$undefined"
+16:"$undefined"

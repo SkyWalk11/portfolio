@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Real PHP 8.3 and SQLite running in your browser with php-wasm: a product API and a PHP playground."
+    />
+    <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+    <title>PHP in the browser demo</title>
+    <script>
+      try {
+        var t = localStorage.getItem('pf-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/portfolio/demo/php/assets/index-D9Ei_W6p.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio/demo/php/assets/index-xs3jlg5g.css">
+  </head>
+  <body>
+    <pf-demo-bar stack="PHP (php-wasm)" home="../../"></pf-demo-bar>
+    <div class="pf-app" id="app-shell">
+      <aside class="pf-sidebar" id="sidebar" aria-label="Main">
+        <a href="#/" class="pf-brand">
+          <img id="logo" alt="" width="36" height="36" />
+          <span><strong>Stockroom</strong><small>PHP in your browser</small></span>
+        </a>
+        <nav class="pf-nav" aria-label="Pages">
+          <a href="#/" class="pf-nav__item" data-route="products"
+            ><svg class="pf-icon" aria-hidden="true"><use data-icon="box" /></svg>Products</a
+          >
+          <a href="#/how" class="pf-nav__item" data-route="how"
+            ><svg class="pf-icon" aria-hidden="true"><use data-icon="code" /></svg>How it's built</a
+          >
+          <p class="pf-nav__label">Coming soon</p>
+          <span class="pf-nav__item" aria-disabled="true"
+            ><svg class="pf-icon" aria-hidden="true"><use data-icon="cart" /></svg>Orders<span
+              class="pf-soon"
+              >Soon</span
+            ></span
+          >
+          <span class="pf-nav__item" aria-disabled="true"
+            ><svg class="pf-icon" aria-hidden="true"><use data-icon="users" /></svg>Customers<span
+              class="pf-soon"
+              >Soon</span
+            ></span
+          >
+        </nav>
+        <div class="pf-sidebar__footer">
+          <div class="pf-sidebar__card">
+            <strong>No server</strong><br />PHP and SQLite run as WebAssembly in a Web Worker in
+            this tab.
+          </div>
+          <div class="pf-user">
+            <span class="pf-avatar">DA</span>
+            <span>Demo Admin<small>Store manager</small></span>
+          </div>
+        </div>
+      </aside>
+      <div class="pf-scrim" id="scrim"></div>
+      <div class="pf-main">
+        <header class="pf-topbar">
+          <button
+            type="button"
+            id="menu"
+            class="pf-btn pf-btn--icon pf-btn--ghost pf-menu-btn"
+            aria-label="Open navigation"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg class="pf-icon" aria-hidden="true"><use data-icon="menu" /></svg>
+          </button>
+          <span id="php-status" class="pf-badge pf-badge--warning"
+            ><span class="pf-dot"></span> Starting PHP…</span
+          >
+          <div class="pf-topbar__end">
+            <span class="pf-badge resets" role="note"
+              ><svg class="pf-icon" aria-hidden="true"><use data-icon="info" /></svg>Data resets on
+              reload</span
+            >
+          </div>
+        </header>
+
+        <main class="pf-content">
+          <section id="view-products" aria-labelledby="products-title">
+            <div class="pf-page-head">
+              <div>
+                <h1 id="products-title">Products</h1>
+                <p>
+                  This page is HTML rendered by PHP. Its buttons call <code>/api/products</code>; a
+                  service worker hands each request to PHP, which answers from SQLite.
+                </p>
+              </div>
+            </div>
+            <div class="pf-card stage">
+              <div id="loader" class="loader" role="status">
+                <svg class="pf-icon loader__icon" aria-hidden="true"><use data-icon="box" /></svg>
+                <p id="load-text">Starting PHP…</p>
+                <div class="pf-progress loader__bar"><span id="load-bar"></span></div>
+                <p class="pf-muted pf-small">
+                  First visit downloads the PHP runtime (~7 MB compressed), cached for next time.
+                </p>
+              </div>
+              <iframe id="app" title="Products page rendered by PHP" hidden></iframe>
+            </div>
+          </section>
+
+          <section id="view-how" aria-labelledby="how-title" hidden>
+            <div class="pf-page-head">
+              <div>
+                <h1 id="how-title">How it's built</h1>
+                <p>Real PHP compiled to WebAssembly; try the API and the interpreter directly.</p>
+              </div>
+            </div>
+
+            <div class="pf-grid">
+              <section class="pf-card pf-span-6" aria-labelledby="api-title">
+                <div class="pf-card__head">
+                  <div>
+                    <h2 id="api-title" class="pf-card__title">API explorer</h2>
+                    <p class="pf-card__sub">Requests go through the service worker to PHP.</p>
+                  </div>
+                </div>
+                <form id="explorer" class="explorer">
+                  <div class="explorer__line">
+                    <label class="pf-sr-only" for="method">Method</label>
+                    <select id="method" class="pf-select">
+                      <option>GET</option>
+                      <option>POST</option>
+                      <option>PATCH</option>
+                      <option>DELETE</option>
+                    </select>
+                    <label class="pf-sr-only" for="path">Path</label>
+                    <input id="path" class="pf-input" value="api/products" spellcheck="false" />
+                    <button id="send" type="submit" class="pf-btn pf-btn--primary" disabled>
+                      Send
+                    </button>
+                  </div>
+                  <div class="explorer__presets" aria-label="Examples">
+                    <button type="button" class="pf-badge" data-req="GET api/products">List</button>
+                    <button
+                      type="button"
+                      class="pf-badge"
+                      data-req='POST api/products {"name":"Gold coin","price":690,"stock":8,"art":"coin"}'
+                    >
+                      Create
+                    </button>
+                    <button
+                      type="button"
+                      class="pf-badge"
+                      data-req='PATCH api/products/1 {"stock":99}'
+                    >
+                      Update
+                    </button>
+                    <button
+                      type="button"
+                      class="pf-badge"
+                      data-req='POST api/products {"name":"","price":-1}'
+                    >
+                      Invalid (422)
+                    </button>
+                    <button type="button" class="pf-badge" data-req="GET api/products/999">
+                      Missing (404)
+                    </button>
+                  </div>
+                  <label class="pf-field"
+                    >JSON body
+                    <textarea
+                      id="body"
+                      class="pf-input mono"
+                      rows="3"
+                      spellcheck="false"
+                      placeholder="(none)"
+                    ></textarea>
+                  </label>
+                </form>
+                <div class="response" aria-live="polite">
+                  <p class="response__meta">
+                    <span id="res-status" class="pf-badge">—</span
+                    ><span id="res-meta" class="pf-muted pf-small"
+                      >Send a request to see the response.</span
+                    >
+                  </p>
+                  <pre id="res-body" tabindex="0" role="region" aria-label="Response body"></pre>
+                </div>
+              </section>
+
+              <section class="pf-card pf-span-6" aria-labelledby="play-title">
+                <div class="pf-card__head">
+                  <div>
+                    <h2 id="play-title" class="pf-card__title">PHP playground</h2>
+                    <p class="pf-card__sub">
+                      Runs in the same PHP instance (the products DB is there).
+                    </p>
+                  </div>
+                </div>
+                <div class="play-head">
+                  <label for="preset" class="pf-sr-only">Example</label>
+                  <select id="preset" class="pf-select"></select>
+                  <button id="run" type="button" class="pf-btn pf-btn--primary" disabled>
+                    Run ▶
+                  </button>
+                  <span id="meta" class="pf-muted pf-small" aria-live="polite"></span>
+                </div>
+                <label for="code" class="pf-sr-only">PHP code</label>
+                <textarea
+                  id="code"
+                  class="pf-input mono code"
+                  spellcheck="false"
+                  rows="9"
+                ></textarea>
+                <div class="out">
+                  <pre id="stdout" role="region" aria-label="Output" tabindex="0"></pre>
+                  <iframe id="html-out" title="HTML output" sandbox="" hidden></iframe>
+                  <pre
+                    id="stderr"
+                    class="err"
+                    role="region"
+                    aria-label="Errors"
+                    tabindex="0"
+                    hidden
+                  ></pre>
+                </div>
+              </section>
+
+              <section class="pf-card" aria-labelledby="flow-title">
+                <h2 id="flow-title" class="pf-card__title">How a request reaches PHP</h2>
+                <p class="pf-card__sub">
+                  No server runs PHP here. Every request is answered inside this browser tab.
+                </p>
+                <div class="flow-scroll"><svg id="flow" class="flow" role="img"></svg></div>
+              </section>
+
+              <section class="pf-card" aria-labelledby="built-title">
+                <h2 id="built-title" class="pf-card__title">Versions and pieces</h2>
+                <dl id="versions" class="versions"></dl>
+                <ul class="pf-muted built-list">
+                  <li>
+                    <strong>Runtime:</strong> <code>@php-wasm/web</code> (the WordPress Playground
+                    PHP build), booted once in a Web Worker; only PHP 8.3 is bundled.
+                  </li>
+                  <li>
+                    <strong>Routing:</strong> a Service Worker scoped to
+                    <code>/demo/php/</code> sends <code>api/*</code> and <code>app/*</code> to
+                    <code>PHPRequestHandler</code>; everything else is a static file.
+                  </li>
+                  <li>
+                    <strong>Database:</strong> PDO SQLite at <code>/tmp/app.sqlite</code> in
+                    php-wasm's in-memory filesystem, created and seeded on boot.
+                  </li>
+                  <li>
+                    <strong>Caching:</strong> hashed assets (the <code>.wasm</code> included) live
+                    in the Cache API, so a second visit downloads nothing.
+                  </li>
+                  <li>
+                    <strong>Playground limit:</strong> WebAssembly can't be interrupted, so code
+                    running over 5 s kills the worker and PHP restarts (data resets).
+                  </li>
+                </ul>
+                <p><a id="source">Source on GitHub</a></p>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

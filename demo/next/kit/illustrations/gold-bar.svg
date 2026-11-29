@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gold bar">
+  <defs><linearGradient id="gb-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gb-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+  <ellipse cx="32" cy="50" rx="26" ry="4" fill="#000" opacity=".12"/>
+  <path d="M10 44 18 26h28l8 18z" fill="url(#gb-side)"/>
+  <path d="M18 26h28l-4 7H22z" fill="url(#gb-top)"/>
+  <path d="M10 44h44v4H10z" fill="#92400e"/>
+  <text x="32" y="41" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6" font-weight="700" fill="#78350f">999.9</text>
+</svg>

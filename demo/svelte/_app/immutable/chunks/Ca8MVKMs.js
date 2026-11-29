@@ -1,0 +1,1 @@
+import{A as e,N as t,U as n,X as r,c as i}from"./kG3j2fnm.js";var a=`/portfolio/demo/svelte/_app/immutable/assets/icons.DmLODSyx.svg`,o=t(`<svg class="pf-icon" aria-hidden="true"><use></use></svg>`);function s(t,s){var c=o(),l=n(c);r(()=>i(l,`href`,`${a}#${s.name}`)),e(t,c)}export{s as t};

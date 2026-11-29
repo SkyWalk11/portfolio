@@ -1,0 +1,1 @@
+import{t as e}from"./worker-kExMil3e.js";async function t(){return await e()?await import(`./php_8_3-B9xKF2--.js`):await import(`./php_8_3-DbCZ50zx.js`)}async function n(){return await e(),(await import(`./_pf-php-stub-BIggSrH1.js`)).default}export{n as getIntlExtensionPath,t as getPHPLoaderModule};
