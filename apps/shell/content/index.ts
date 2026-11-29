@@ -10,7 +10,7 @@ export interface Profile {
   location: string;
   email: string;
   github: string;
-  linkedin: string;
+  facebook: string;
   siteUrl: string;
   repoUrl: string;
 }

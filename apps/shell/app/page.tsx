@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { experience, profile } from '@/content';
 import { Demos } from '@/components/demos';
-import { Icon } from '@/components/icon';
+import { icons } from '@/components/brand-icons';
+import { BrandIcon, Icon } from '@/components/icon';
 import { GraphView } from '@/components/graph-view';
 import { Reveal } from '@/components/reveal';
 import { CompanyLogo } from '@/components/company-logos';
@@ -172,10 +173,10 @@ export default function Home() {
                 <Icon name="message" /> {profile.email}
               </a>
               <a href={profile.github} className="pf-btn">
-                <Icon name="code" /> GitHub
+                <BrandIcon path={icons.github?.path ?? ''} className="h-4 w-4" /> GitHub
               </a>
-              <a href={profile.linkedin} className="pf-btn">
-                <Icon name="user" /> LinkedIn
+              <a href={profile.facebook} className="pf-btn">
+                <BrandIcon path={icons.facebook?.path ?? ''} className="h-4 w-4" /> Facebook
               </a>
             </div>
           </div>
