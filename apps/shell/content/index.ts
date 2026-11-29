@@ -18,13 +18,15 @@ export interface Profile {
 export interface Experience {
   role: string;
   company: string;
+  /** Redrawn logo in components/company-logos.tsx. */
+  logo?: 'iquri' | 'easygold';
   start: string;
   end: string;
   summary: string;
 }
 
 export const profile: Profile = profileJson;
-export const experience: Experience[] = experienceJson;
+export const experience = experienceJson as Experience[];
 
 /** A sample app on this site, built with its own stack (shown as a clickable card on the home page). */
 export interface Demo {

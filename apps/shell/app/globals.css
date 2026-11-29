@@ -935,6 +935,26 @@ a.skill-card:focus-visible {
 .timeline__card {
   padding: var(--pf-space-6);
 }
+.timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf-space-4);
+}
+.company-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+.company-icon svg {
+  width: 30px;
+  height: 30px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {

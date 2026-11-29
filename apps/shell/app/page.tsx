@@ -4,6 +4,7 @@ import { Demos } from '@/components/demos';
 import { Icon } from '@/components/icon';
 import { GraphView } from '@/components/graph-view';
 import { Reveal } from '@/components/reveal';
+import { CompanyLogo } from '@/components/company-logos';
 import { Skills } from '@/components/skills';
 import { Spotlight } from '@/components/spotlight';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -43,13 +44,8 @@ function Section(props: {
 }
 
 export default function Home() {
-  const initials = profile.name
-    .replace(/[[\]]/g, '')
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  // Capitals give "SW" for SkyWalk11 and "JD" for Jane Doe.
+  const initials = (profile.name.match(/[A-Z]/g) ?? [profile.name[0] ?? '']).slice(0, 2).join('');
   const words = profile.name.split(' ');
 
   return (
@@ -147,13 +143,18 @@ export default function Home() {
               <li key={`${e.company}-${e.start}`} data-reveal style={{ ['--i' as string]: i }}>
                 <span className="timeline__dot" aria-hidden="true" />
                 <div className="pf-card timeline__card">
-                  <p className="font-mono text-sm text-muted">
-                    {e.start} – {e.end}
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold">
-                    {e.role} · {e.company}
-                  </h3>
-                  <p className="mt-2 text-muted">{e.summary}</p>
+                  <div className="timeline__head">
+                    <CompanyLogo logo={e.logo} />
+                    <div>
+                      <p className="font-mono text-sm text-muted">
+                        {e.start} – {e.end}
+                      </p>
+                      <h3 className="mt-1 text-lg font-semibold">
+                        {e.role} · {e.company}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-muted">{e.summary}</p>
                 </div>
               </li>
             ))}

@@ -1,23 +1,18 @@
 [
   {
-    "role": "[Senior Backend Developer]",
-    "company": "[Company]",
-    "start": "2023",
+    "role": "Full-stack Developer",
+    "company": "Easy Gold",
+    "logo": "easygold",
+    "start": "2026",
     "end": "Present",
-    "summary": "[Owned the payments API and CI/CD; cut deploy time from 20 to 4 minutes.]"
+    "summary": "Full-stack work on Easy Gold, the first licensed digital gold trading platform in Laos: backend APIs, payment and partner integrations, internal admin tools and the web frontends that use them."
   },
   {
-    "role": "[Full-stack Developer]",
-    "company": "[Company]",
-    "start": "2020",
-    "end": "2023",
-    "summary": "[Built the customer portal and admin panel; introduced automated tests.]"
-  },
-  {
-    "role": "[Junior Developer]",
-    "company": "[Company]",
-    "start": "2018",
-    "end": "2020",
-    "summary": "[REST APIs and database work on internal tools.]"
+    "role": "Frontend Developer",
+    "company": "iQuri Tech",
+    "logo": "iquri",
+    "start": "2023",
+    "end": "2026",
+    "summary": "Built client web apps and dashboards for a Vientiane software consultancy: component libraries, responsive UIs and API integration, from first design to production."
   }
 ]
