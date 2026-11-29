@@ -5,6 +5,7 @@ import { Icon } from '@/components/icon';
 import { GraphView } from '@/components/graph-view';
 import { Reveal } from '@/components/reveal';
 import { Skills } from '@/components/skills';
+import { Spotlight } from '@/components/spotlight';
 import { ThemeToggle } from '@/components/theme-toggle';
 
 const nav = [
@@ -54,6 +55,7 @@ export default function Home() {
   return (
     <>
       <Reveal />
+      <Spotlight />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
@@ -124,8 +126,8 @@ export default function Home() {
         <Section
           id="skills"
           eyebrow="Skills"
-          title="My tech stack, by type"
-          lead="One map of everything I work with, branching from the basics to what builds on them. Glowing nodes open a live demo built with that stack."
+          title="My tech stack"
+          lead="Languages, frameworks, databases, infra and tools I work with. Hover a row to pause it; cards marked Live demo open a running app."
         >
           <Skills />
         </Section>
@@ -133,8 +135,8 @@ export default function Home() {
         <Section
           id="demos"
           eyebrow="Sample software"
-          title="Built with the stack, running in your browser"
-          lead="Each card is a separate app with its own framework, deployed as static files. Click one to open it."
+          title="Four products, four stack combos"
+          lead="Each project is a different kind of product that pairs a frontend with a real backend or database, all running in your browser. They go live one by one."
         >
           <Demos />
         </Section>

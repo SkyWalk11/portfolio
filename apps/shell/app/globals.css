@@ -109,9 +109,7 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(var(--pf-border) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at 30% 30%, #000 20%, transparent 70%);
+  overflow: hidden;
 }
 .hero-bg::before,
 .hero-bg::after {
@@ -141,6 +139,52 @@ body {
   to {
     transform: translate(9rem, 5rem) scale(1.15);
   }
+}
+/* Mouse spotlight (components/spotlight.tsx): a page-wide light under the cursor... */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, -100%),
+    color-mix(in srgb, var(--pf-primary) 22%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.4s ease-out;
+}
+/* Page-wide dot grid, drawn and animated by components/spotlight.tsx. */
+.dot-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* ...and a glow inside the card under it. */
+.has-spotlight :is(.skill-card, .demo-card) {
+  position: relative;
+}
+.has-spotlight :is(.skill-card, .demo-card)::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  /* On top of the card's own art, so the light shows wherever the cursor is. */
+  background: radial-gradient(
+    240px circle at var(--gx, 50%) var(--gy, 50%),
+    color-mix(in srgb, var(--tone, var(--pf-primary)) 16%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease-out;
+}
+.has-spotlight :is(.skill-card, .demo-card):hover::before {
+  opacity: 1;
 }
 /* Entrance: transform-only on the h1 (opacity 0 would delay LCP), fade + rise on the rest. */
 .hero-word {
@@ -365,11 +409,6 @@ body {
 .graph g.is-on .graph__label {
   fill: var(--pf-text);
 }
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
 
 /* ---------- scroll reveal (only with JS; reduced motion shows everything at once) ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -412,321 +451,157 @@ body {
     --tone: #22d3ee;
   }
 }
-/* The map keeps its geometry; on narrow screens it pans inside its own box. */
-.skill-map {
-  --edge: color-mix(in srgb, var(--pf-text) 14%, transparent);
-  /* Node sizes follow the map's width, so the whole map scales down on phones. */
-  --core: min(104px, 11.5cqw);
-  --hub: min(60px, 6.6cqw);
-  --dot: min(44px, 5.2cqw);
-  position: relative;
-  container: skillmap / inline-size;
+/* Skills marquee: every skill mixed into a few rows, sliding in alternating directions. */
+.marquee {
+  display: grid;
+  gap: 12px;
   max-width: 1180px;
   margin-inline: auto;
-  background:
-    radial-gradient(
-      ellipse at 50% 50%,
-      color-mix(in srgb, var(--pf-primary) 14%, transparent),
-      transparent 60%
-    ),
-    radial-gradient(
-        circle,
-        color-mix(in srgb, var(--pf-text) 10%, transparent) 1px,
-        transparent 1.5px
-      )
-      0 0 / 22px 22px;
 }
-.skill-map {
-  aspect-ratio: var(--wa);
+/* Cards fade out at both edges instead of being cut off. */
+.marquee__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
-.skill-map__lines--tall {
-  display: none;
-}
-/* Every node is placed from --wl/--wt (wide) or --tl/--tt (tall). */
-.skill-map :is(.skill-map__core, .skill-hub, .skill-node) {
-  left: var(--wl);
-  top: var(--wt);
-}
-@media (max-width: 760px) {
-  .skill-map {
-    aspect-ratio: var(--ta);
-    max-width: 440px;
-  }
-  .skill-map__lines--wide {
-    display: none;
-  }
-  .skill-map__lines--tall {
-    display: block;
-  }
-  .skill-map :is(.skill-map__core, .skill-hub, .skill-node) {
-    left: var(--tl);
-    top: var(--tt);
-  }
-}
-.skill-map > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.skill-map__ring {
-  fill: none;
-  stroke: var(--edge);
-  stroke-dasharray: 2 6;
-}
-.skill-map__edge {
-  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  transition:
-    stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s,
-    opacity 0.25s ease-out;
-}
-.skill-map__link {
-  fill: none;
-  stroke: var(--edge);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 6;
-  animation: skill-flow 2.4s linear infinite;
-}
-@keyframes skill-flow {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-.skill-map__nodes {
+.marquee__track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
   margin: 0;
-  padding: 0;
+  padding: 4px 0;
   list-style: none;
+  animation: marquee var(--dur) linear infinite;
 }
-.skill-map__core,
-.skill-hub,
-.skill-node {
-  position: absolute;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  translate: -50% -28px;
-  transition: opacity 0.25s ease-out;
+.marquee__track.is-reverse {
+  animation-direction: reverse;
 }
-/* The core's ring carries all five group colours: everything branches from here. */
-.skill-map__core {
-  place-items: center;
-  align-content: center;
-  gap: 4px;
-  width: var(--core);
-  height: var(--core);
-  translate: -50% -50%;
-  border: 3px solid transparent;
-  border-radius: 50%;
-  color: var(--pf-text);
-  font: 700 0.72rem var(--pf-font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background:
-    radial-gradient(
-        circle at 50% 35%,
-        color-mix(in srgb, var(--pf-primary) 18%, var(--pf-surface)),
-        var(--pf-surface)
-      )
-      padding-box,
-    conic-gradient(
-        var(--pf-primary),
-        var(--pf-violet),
-        var(--pf-success),
-        var(--pf-warning),
-        #db2777,
-        #06b6d4,
-        var(--pf-primary)
-      )
-      border-box;
-  box-shadow: 0 0 48px color-mix(in srgb, var(--pf-primary) 30%, transparent);
-  animation: skill-pulse 3s ease-in-out infinite;
+/* Track = two equal halves (gap included via the trailing padding), so -50% loops exactly. */
+.marquee__track {
+  padding-right: 10px;
 }
-.skill-map__core svg {
-  width: 30%;
-  height: 30%;
-  color: var(--pf-primary);
-}
-@keyframes skill-pulse {
-  50% {
-    box-shadow: 0 0 72px color-mix(in srgb, var(--pf-primary) 45%, transparent);
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
-.skill-hub__dot,
-.skill-node__dot {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+.marquee__viewport:is(:hover, :focus-within) .marquee__track {
+  animation-play-state: paused;
+}
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--pf-border);
+  border-radius: 12px;
+  color: var(--pf-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
   background: var(--pf-surface);
   transition:
     transform 0.2s ease-out,
+    border-color 0.2s ease-out,
     box-shadow 0.2s ease-out;
 }
-/* Group hubs: a larger ringed node in the group colour, with a slowly turning dashed orbit. */
-.skill-hub__dot {
-  position: relative;
-  width: var(--hub);
-  height: var(--hub);
+.skill-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   color: var(--tone);
-  border: 2px solid var(--tone);
-  background: radial-gradient(
-    circle at 50% 35%,
-    color-mix(in srgb, var(--tone) 26%, var(--pf-surface)),
-    var(--pf-surface)
-  );
-  box-shadow: 0 0 26px color-mix(in srgb, var(--tone) 40%, transparent);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
 }
-.skill-hub__dot::after {
+.skill-card__name {
+  display: grid;
+  line-height: 1.15;
+}
+.skill-card__name small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tone);
+  font: 700 0.6rem var(--pf-font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.skill-card__name small::before {
   content: '';
-  position: absolute;
-  inset: -8px;
-  border: 1.5px dashed color-mix(in srgb, var(--tone) 55%, transparent);
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  animation: skill-orbit 18s linear infinite;
+  background: var(--tone);
+  animation: skill-live 1.8s ease-in-out infinite;
 }
-@keyframes skill-orbit {
-  to {
-    rotate: 1turn;
+@keyframes skill-live {
+  50% {
+    opacity: 0.3;
+    scale: 0.6;
   }
 }
-.skill-hub__dot svg {
-  width: 44%;
-  height: 44%;
+.skill-card.is-demo {
+  border-color: color-mix(in srgb, var(--tone) 70%, var(--pf-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 14%, transparent);
 }
-.skill-hub:hover .skill-hub__dot {
-  transform: scale(1.08);
-}
-.skill-hub {
-  translate: -50% calc(var(--hub) / -2);
-  gap: 10px;
-}
-.skill-hub__label {
-  color: var(--tone);
-  font: 700 0.72rem var(--pf-font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-shadow:
-    0 0 4px var(--pf-bg),
-    0 0 8px var(--pf-bg);
-}
-.skill-node {
-  translate: -50% calc(var(--dot) / -2);
-}
-.skill-node__dot svg {
-  width: 46%;
-  height: 46%;
-}
-.skill-node__dot {
-  width: var(--dot);
-  height: var(--dot);
-  color: var(--pf-text);
-  border: 2px solid color-mix(in srgb, var(--tone) 60%, var(--pf-border));
-  text-decoration: none;
-}
-.skill-node.is-demo .skill-node__dot {
+.skill-card:hover {
+  transform: translateY(-2px);
   border-color: var(--tone);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--tone) 20%, transparent),
-    0 0 22px color-mix(in srgb, var(--tone) 50%, transparent);
 }
-.skill-node__dot:hover,
-.skill-node__dot:focus-visible {
-  transform: scale(1.15);
-  box-shadow:
-    0 0 0 5px color-mix(in srgb, var(--tone) 25%, transparent),
-    0 0 26px color-mix(in srgb, var(--tone) 55%, transparent);
+a.skill-card:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
 }
-.skill-node__label {
-  display: grid;
-  justify-items: center;
-  font-weight: 600;
-  font-size: 0.8rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-shadow: 0 0 6px var(--pf-bg);
+/* Rows slide in from alternating sides as the section appears. */
+.js .marquee[data-in] .marquee__viewport {
+  animation: marquee-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 0.1s) backwards;
 }
-.skill-node__label small {
-  color: var(--tone);
-  font: 700 0.62rem var(--pf-font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.js .marquee[data-in] .marquee__viewport:nth-child(even) {
+  animation-name: marquee-in-r;
 }
-/* Hovering a group dims the others (CSS :has, no JS). */
-.skill-map:has(.tone-blue:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-blue),
-.skill-map:has(.tone-violet:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-violet),
-.skill-map:has(.tone-green:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-green),
-.skill-map:has(.tone-amber:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-amber),
-.skill-map:has(.tone-pink:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-pink),
-.skill-map:has(.tone-cyan:hover) :is(.skill-hub, .skill-node, .skill-map__edge):not(.tone-cyan) {
-  opacity: 0.25;
-}
-/* Reveal: lines draw out from the hub, then nodes pop in ring by ring. */
-.js .skill-map:not([data-in]) .skill-map__edge {
-  stroke-dashoffset: 1;
-}
-.js .skill-map:not([data-in]) :is(.skill-hub, .skill-node) {
-  opacity: 0;
-  scale: 0.4;
-}
-.js .skill-map[data-in] :is(.skill-hub, .skill-node) {
-  animation: skill-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
-  animation-delay: calc(0.25s + var(--d, 0) * 0.2s);
-}
-@keyframes skill-pop {
+@keyframes marquee-in {
   from {
     opacity: 0;
-    scale: 0.4;
+    transform: translateX(-24px);
   }
 }
-
-/* Small screens: the map scales with its width (sizes above are in cqw); names hide, the
-   dots stay. Skill names remain in the DOM for screen readers. */
-@container skillmap (max-width: 720px) {
-  .skill-map__nodes,
-  .skill-map__core {
-    --core: 13cqw;
-    --hub: 8.4cqw;
-    --dot: 6.6cqw;
+@keyframes marquee-in-r {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
-  .skill-node__label,
-  .skill-hub__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+}
+/* No motion: show each skill once, wrapped. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__viewport {
+    mask-image: none;
   }
-  .skill-map__core span {
+  .marquee__track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee__track .is-copy {
     display: none;
-  }
-  .skill-hub {
-    gap: 4px;
-  }
-  .skill-hub__dot::after {
-    inset: -4px;
-  }
-  .skill-node__dot,
-  .skill-hub__dot {
-    border-width: 1.5px;
-  }
-  .skill-map__edge {
-    stroke-width: 3.5;
   }
 }
 
 /* ---------- demos ---------- */
 .demo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* four products: 2 × 2, one column on phones */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--pf-space-6);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+@media (max-width: 720px) {
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .demo-card {
   display: flex;
@@ -816,9 +691,6 @@ body {
   fill: var(--pf-surface);
   stroke: var(--pf-border);
 }
-.art-code {
-  fill: #0f172a;
-}
 .art-muted {
   fill: var(--pf-border);
 }
@@ -841,105 +713,188 @@ body {
 .art-danger {
   fill: var(--pf-danger);
 }
-.art-stroke {
+.art-route {
   fill: none;
   stroke: var(--pf-primary);
   stroke-width: 3;
+  stroke-dasharray: 6 5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.art-ring {
-  fill: none;
-  stroke: var(--pf-border);
-  stroke-width: 7;
-}
-.art-ring-fill {
-  fill: none;
+.art-edit {
   stroke: var(--pf-violet);
-  stroke-width: 7;
-  stroke-dasharray: 70 200;
-  stroke-linecap: round;
-  transform-origin: 269px 112px;
+  stroke-width: 1.5;
 }
-.art-lifted {
-  stroke: var(--pf-primary);
-  filter: drop-shadow(0 6px 8px rgb(15 23 42 / 25%));
-}
-.art-dot {
-  fill: var(--pf-primary);
-}
-.art-halo {
-  fill: var(--pf-primary);
-  opacity: 0.18;
+
+/* Product loops, one per card (meaning, not decoration); paused until the card is revealed. */
+.art-fly {
   transform-box: fill-box;
   transform-origin: center;
+  animation: art-fly 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
 }
-/* idle loops (meaning: live data, moving card); paused until the card is revealed */
-.art-draw {
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
+.art-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-pop 3.6s ease-out infinite;
 }
-.js [data-in] .art-draw,
-.demo-card:hover .art-draw {
-  animation: draw 1.4s ease-out forwards;
+.art-van {
+  animation: art-van 7s linear infinite;
 }
-.art-spin {
-  animation: spin 6s linear infinite;
+.art-blink {
+  animation: art-blink 1.6s ease-in-out infinite;
 }
-.art-slide {
-  animation: slide 4s ease-in-out infinite;
-}
-.art-pulse {
-  animation: halo 2.2s ease-out infinite;
-}
-.art-type {
+.art-countdown {
   transform-box: fill-box;
   transform-origin: left;
-  animation: type 3.2s ease-out infinite;
+  animation: art-countdown 6s linear infinite;
 }
-.art-row {
-  animation: fade-rise 0.5s ease-out both;
+.art-bid {
+  animation: art-bid 2.4s ease-out infinite;
+}
+.art-sync {
+  animation: art-sync 2.4s ease-in-out infinite;
 }
 .js [data-reveal]:not([data-in]) .art-move {
   animation-play-state: paused;
 }
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes slide {
+@keyframes art-fly {
   0%,
-  15% {
-    transform: translate(0, 0);
+  20% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
   }
-  45%,
   60% {
-    transform: translate(82px, -30px);
+    transform: translate(163px, -49px) scale(0.6);
+    opacity: 1;
   }
-  90%,
+  64%,
   100% {
-    transform: translate(0, 0);
-  }
-}
-@keyframes halo {
-  from {
-    transform: scale(0.6);
-    opacity: 0.4;
-  }
-  to {
-    transform: scale(1.8);
+    transform: translate(163px, -49px) scale(0.3);
     opacity: 0;
   }
 }
-@keyframes type {
-  0% {
-    transform: scaleX(0);
+@keyframes art-pop {
+  0%,
+  58% {
+    transform: scale(1);
   }
-  30%,
+  66% {
+    transform: scale(1.5);
+  }
+  76%,
   100% {
+    transform: scale(1);
+  }
+}
+/* Follows the route path in demo-art.tsx: M30 150 H57 V99 H105 V67 H153 V50 H180 */
+@keyframes art-van {
+  0% {
+    transform: translate(30px, 150px);
+  }
+  12% {
+    transform: translate(57px, 150px);
+  }
+  32% {
+    transform: translate(57px, 99px);
+  }
+  52% {
+    transform: translate(105px, 99px);
+  }
+  64% {
+    transform: translate(105px, 67px);
+  }
+  82% {
+    transform: translate(153px, 67px);
+  }
+  88% {
+    transform: translate(153px, 50px);
+  }
+  100% {
+    transform: translate(180px, 50px);
+  }
+}
+@keyframes art-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes art-countdown {
+  from {
     transform: scaleX(1);
   }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes art-bid {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  30%,
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes art-sync {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* the stack combo under each card title */
+.demo-combo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+.demo-combo__part {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  background: var(--pf-bg);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+/* the link between two parts carries a dot: data moving through the stack */
+.demo-combo__link {
+  position: relative;
+  width: 22px;
+  height: 2px;
+  background: color-mix(in srgb, var(--pf-primary) 45%, var(--pf-border));
+}
+.demo-combo__link::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-primary);
+  animation: combo-flow 1.6s ease-in-out infinite alternate;
+}
+@keyframes combo-flow {
+  to {
+    transform: translateX(16px);
+  }
+}
+/* cards for products still being built: no lift, quieter call to action */
+.demo-card.is-building:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--pf-border);
+}
+.demo-card.is-building .demo-card__cta {
+  color: var(--pf-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 /* ---------- timeline, contact ---------- */

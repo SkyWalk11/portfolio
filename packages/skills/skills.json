@@ -2,7 +2,7 @@
   {
     "id": "typescript",
     "name": "TypeScript",
-    "branch": "Frontend",
+    "branch": "Languages",
     "icon": "typescript",
     "level": 4,
     "years": 5,
@@ -10,9 +10,40 @@
     "children": ["react", "svelte"]
   },
   {
+    "id": "php",
+    "name": "PHP",
+    "branch": "Languages",
+    "icon": "php",
+    "level": 5,
+    "years": 8,
+    "description": "Modern PHP 8. Demo: real PHP running in your browser via WebAssembly, with a REST API and a live playground.",
+    "demoPath": "/demo/php/",
+    "children": ["laravel"]
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "branch": "Languages",
+    "icon": "go",
+    "level": 3,
+    "years": 2,
+    "description": "Small, fast HTTP services and CLIs.",
+    "children": ["postgresql"]
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "branch": "Languages",
+    "icon": "csharp",
+    "level": 3,
+    "years": 2,
+    "description": "Modern C# on .NET: LINQ, async/await and strongly typed domain code.",
+    "children": ["aspnet", "winapp"]
+  },
+  {
     "id": "react",
     "name": "React",
-    "branch": "Frontend",
+    "branch": "Frameworks",
     "icon": "react",
     "level": 4,
     "years": 5,
@@ -23,7 +54,7 @@
   {
     "id": "nextjs",
     "name": "Next.js",
-    "branch": "Frontend",
+    "branch": "Frameworks",
     "icon": "nextdotjs",
     "level": 4,
     "years": 3,
@@ -34,7 +65,7 @@
   {
     "id": "svelte",
     "name": "SvelteKit",
-    "branch": "Frontend",
+    "branch": "Frameworks",
     "icon": "svelte",
     "level": 3,
     "years": 2,
@@ -45,7 +76,7 @@
   {
     "id": "tailwind",
     "name": "Tailwind CSS",
-    "branch": "Frontend",
+    "branch": "Frameworks",
     "icon": "tailwindcss",
     "level": 4,
     "years": 4,
@@ -53,20 +84,9 @@
     "children": []
   },
   {
-    "id": "php",
-    "name": "PHP",
-    "branch": "Backend",
-    "icon": "php",
-    "level": 5,
-    "years": 8,
-    "description": "Modern PHP 8. Demo: real PHP running in your browser via WebAssembly, with a REST API and a live playground.",
-    "demoPath": "/demo/php/",
-    "children": ["laravel"]
-  },
-  {
     "id": "laravel",
     "name": "Laravel",
-    "branch": "Backend",
+    "branch": "Frameworks",
     "icon": "laravel",
     "level": 5,
     "years": 6,
@@ -77,7 +97,7 @@
   {
     "id": "filament",
     "name": "Filament",
-    "branch": "Backend",
+    "branch": "Frameworks",
     "icon": "laravel",
     "level": 4,
     "years": 3,
@@ -88,7 +108,7 @@
   {
     "id": "nodejs",
     "name": "Node.js",
-    "branch": "Backend",
+    "branch": "Frameworks",
     "icon": "nodedotjs",
     "level": 4,
     "years": 5,
@@ -98,7 +118,7 @@
   {
     "id": "pubnub",
     "name": "PubNub",
-    "branch": "Backend",
+    "branch": "Frameworks",
     "icon": "pubnub",
     "level": 3,
     "years": 2,
@@ -106,29 +126,9 @@
     "children": []
   },
   {
-    "id": "go",
-    "name": "Go",
-    "branch": "Backend",
-    "icon": "go",
-    "level": 3,
-    "years": 2,
-    "description": "Small, fast HTTP services and CLIs.",
-    "children": ["postgresql"]
-  },
-  {
-    "id": "csharp",
-    "name": "C#",
-    "branch": "Backend",
-    "icon": "csharp",
-    "level": 3,
-    "years": 2,
-    "description": "Modern C# on .NET: LINQ, async/await and strongly typed domain code.",
-    "children": ["aspnet", "winapp"]
-  },
-  {
     "id": "aspnet",
     "name": "ASP.NET Core",
-    "branch": "Backend",
+    "branch": "Frameworks",
     "icon": "dotnet",
     "level": 3,
     "years": 2,
@@ -138,7 +138,7 @@
   {
     "id": "winapp",
     "name": "Windows apps",
-    "branch": "Backend",
+    "branch": "Frameworks",
     "icon": "winapp",
     "level": 3,
     "years": 2,

@@ -14,4 +14,15 @@ describe('demos.json', () => {
       expect(icons[d.icon], d.id).toBeDefined();
     }
   });
+
+  it('is a real combo of two or more stacks, each with a known icon', () => {
+    for (const d of demos) {
+      expect(d.combo.length, d.id).toBeGreaterThanOrEqual(2);
+      for (const c of d.combo) expect(icons[c.icon], `${d.id}: ${c.name}`).toBeDefined();
+    }
+  });
+
+  it('every demo is a different kind of product', () => {
+    expect(new Set(demos.map((d) => d.type)).size).toBe(demos.length);
+  });
 });

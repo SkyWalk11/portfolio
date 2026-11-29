@@ -36,9 +36,14 @@ export interface Demo {
   href: string;
   /** simple-icons slug of the main framework. */
   icon: string;
-  art: 'dashboard' | 'kanban' | 'live' | 'php' | 'laravel';
+  art: 'shop' | 'track' | 'auction' | 'cms';
+  /** Kind of product; every demo is a different one. */
+  type: string;
+  /** The stack combo, front to back, as connected chips (simple-icons slug per part). */
+  combo: { name: string; icon: string }[];
   stack: string[];
-  status: 'live' | 'preview';
+  /** live = links to the running app; building = planned, shown but not linked yet. */
+  status: 'live' | 'building';
 }
 
 export const demos = demosJson as Demo[];

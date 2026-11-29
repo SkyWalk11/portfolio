@@ -29,19 +29,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b1120' },
-  ],
+  themeColor: '#0b1120',
 };
 
-// Runs before paint so a saved theme never flashes the other one.
+// Runs before paint so a saved theme never flashes the other one (no choice saved = dark,
+// from the data-theme on <html>).
 // `js` class: scroll-reveal start states only apply when the observer can undo them.
 const themeScript = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('pf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

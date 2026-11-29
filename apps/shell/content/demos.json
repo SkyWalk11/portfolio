@@ -1,57 +1,67 @@
 [
   {
-    "id": "next",
-    "product": "Nimbus",
-    "title": "SaaS dashboard",
-    "summary": "KPI cards, a revenue chart fetched in your browser and one pre-rendered page per customer.",
-    "href": "/demo/next/",
+    "id": "shop",
+    "product": "Storefront",
+    "type": "E-commerce",
+    "title": "Online shop on real PostgreSQL",
+    "summary": "Product catalogue, full-text search, cart and checkout as a SQL transaction, with Postgres running in your browser.",
+    "href": "/demo/shop/",
     "icon": "nextdotjs",
-    "art": "dashboard",
-    "stack": ["Next.js 16", "React 19", "TypeScript", "Static export"],
-    "status": "live"
+    "art": "shop",
+    "combo": [
+      { "name": "Next.js", "icon": "nextdotjs" },
+      { "name": "PostgreSQL", "icon": "postgresql" }
+    ],
+    "stack": ["Next.js 16", "Tailwind 4", "PGlite", "SSG"],
+    "status": "building"
   },
   {
-    "id": "react",
-    "product": "Taskflow",
-    "title": "Project board",
-    "summary": "Drag-and-drop kanban with a reducer, a card details drawer and storage in your browser.",
-    "href": "/demo/react/",
-    "icon": "react",
-    "art": "kanban",
-    "stack": ["React 18", "Vite", "dnd-kit", "IndexedDB"],
-    "status": "live"
-  },
-  {
-    "id": "svelte",
-    "product": "Pulse",
-    "title": "Live analytics",
-    "summary": "A simulated real-time event stream with a live regions map, built on Svelte stores.",
-    "href": "/demo/svelte/",
+    "id": "track",
+    "product": "Tracker",
+    "type": "Logistics",
+    "title": "Delivery tracking with a Go engine",
+    "summary": "A live fleet map, shipment timelines and route planning, with the dispatch logic written in Go and compiled to WebAssembly.",
+    "href": "/demo/track/",
     "icon": "svelte",
-    "art": "live",
-    "stack": ["SvelteKit 3", "Svelte 5", "Stores", "Prerendered"],
-    "status": "live"
+    "art": "track",
+    "combo": [
+      { "name": "SvelteKit", "icon": "svelte" },
+      { "name": "Go", "icon": "go" }
+    ],
+    "stack": ["SvelteKit 3", "Svelte 5", "Go 1.26", "WebAssembly"],
+    "status": "building"
   },
   {
-    "id": "php",
-    "product": "Products API",
-    "title": "PHP in the browser",
-    "summary": "Real PHP via WebAssembly: a JSON API on SQLite, a page rendered by PHP and a code playground.",
-    "href": "/demo/php/",
-    "icon": "php",
-    "art": "php",
-    "stack": ["PHP 8.3", "php-wasm", "PDO SQLite", "Service Worker"],
-    "status": "live"
+    "id": "auction",
+    "product": "Auction",
+    "type": "Live auction",
+    "title": "Real-time bidding",
+    "summary": "Lots with countdowns, a live bid feed and outbid alerts that sync across your open tabs, served by a Nest-style API.",
+    "href": "/demo/auction/",
+    "icon": "react",
+    "art": "auction",
+    "combo": [
+      { "name": "React", "icon": "react" },
+      { "name": "NestJS-style", "icon": "nestjs" }
+    ],
+    "stack": ["React 19", "TypeScript", "Nest-style API", "Simulated pub/sub"],
+    "status": "building"
   },
   {
-    "id": "laravel",
-    "product": "Mekong Admin",
-    "title": "Admin panel (Filament)",
-    "summary": "A real Laravel + Filament admin booted from a zip in your browser: customers, orders, filters, charts, Livewire forms.",
-    "href": "/demo/filament/",
+    "id": "cms",
+    "product": "CMS",
+    "type": "Content management",
+    "title": "Landing-page CMS with an admin",
+    "summary": "Edit a landing page's sections in a Filament admin and see Laravel render the page, with users and roles, all on PHP in your browser.",
+    "href": "/demo/cms/",
     "icon": "laravel",
-    "art": "laravel",
+    "art": "cms",
+    "combo": [
+      { "name": "Laravel", "icon": "laravel" },
+      { "name": "Filament", "icon": "filament" },
+      { "name": "SQLite", "icon": "sqlite" }
+    ],
     "stack": ["Laravel 13", "Filament 5", "Livewire 4", "php-wasm"],
-    "status": "live"
+    "status": "building"
   }
 ]

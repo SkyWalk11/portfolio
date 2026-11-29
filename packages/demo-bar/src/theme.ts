@@ -15,7 +15,7 @@ function stored(): Theme | null {
 }
 
 export function getTheme(): Theme {
-  return stored() ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  return stored() ?? 'dark'; // dark by default; the toggle saves a choice
 }
 
 function apply(theme: Theme): void {

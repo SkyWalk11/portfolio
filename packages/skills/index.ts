@@ -1,6 +1,13 @@
 import data from './skills.json';
 
-export const BRANCHES = ['Frontend', 'Backend', 'Database', 'DevOps/Infra', 'Tools', 'AI'] as const;
+export const BRANCHES = [
+  'Languages',
+  'Frameworks',
+  'Database',
+  'DevOps/Infra',
+  'Tools',
+  'AI',
+] as const;
 export type Branch = (typeof BRANCHES)[number];
 
 export interface Skill {

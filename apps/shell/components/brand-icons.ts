@@ -3,6 +3,7 @@ import {
   siClaude,
   siDocker,
   siDotnet,
+  siFilament,
   siGit,
   siGithubactions,
   siGo,
@@ -10,6 +11,7 @@ import {
   siLaravel,
   siLinux,
   siMysql,
+  siNestjs,
   siNextdotjs,
   siNginx,
   siNodedotjs,
@@ -23,6 +25,7 @@ import {
   siSvelte,
   siTailwindcss,
   siTypescript,
+  siWebassembly,
   type SimpleIcon,
 } from 'simple-icons';
 
@@ -31,6 +34,7 @@ export const icons: Record<string, SimpleIcon> = Object.fromEntries(
     siClaude,
     siDocker,
     siDotnet,
+    siFilament,
     siGit,
     siGithubactions,
     siGo,
@@ -38,6 +42,7 @@ export const icons: Record<string, SimpleIcon> = Object.fromEntries(
     siLaravel,
     siLinux,
     siMysql,
+    siNestjs,
     siNextdotjs,
     siNginx,
     siNodedotjs,
@@ -51,6 +56,7 @@ export const icons: Record<string, SimpleIcon> = Object.fromEntries(
     siSvelte,
     siTailwindcss,
     siTypescript,
+    siWebassembly,
   ].map((i) => [i.slug, i]),
 );
 
